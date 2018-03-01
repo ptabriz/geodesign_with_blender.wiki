@@ -194,8 +194,32 @@ Notice that the barks and trees have material but the leafs are shown as rectang
 In this step, we use ``Particle Systems Modifier`` to populate trees on the terrain. We use texture files that are exported from Grass GIS to delineate the location of different vegetation species class. First, we bring in the trees we created in the previous step to our landscape Blender file. To do so we ``append`` the trees to a separate layer.
 
 * Open *landscape_example.blend*
-* From 3D view bottom header ``Layer selector`` > select the second slot located on the right side of the active layer (figure below). If you have a full keyboard, you can also toggle between layers using keyboard numbers.  
+* From 3D view bottom header ``Layer selector`` ![](/images/icons/button_2.jpg)> select the second slot located on the right side of the active layer. If you have a full keyboard, you can also toggle between layers using keyboard numbers.  
 * Go to ``File`` > ``Append`` > browse and find *EA_19.blend* > go to *Objects* folder and select EA19m. The tree should be now appended and visible in the scene and outliner.
 * Now go back to layer 1 (using bottom header or keyboard number 1) and select the terrain object.
-* Go to ``Properties editor`` > ``Modifiers tab`` > ``Add modifier`` > ``Particle_system``
-* If not expanded click on the far left icon in front of the Modifier to view the settings.
+* Go to ``Properties editor`` > ``Modifiers tab`` > ``Add modifier`` > ``Particle_system``.
+* Type *Class1* in front of the ``Settings`` parameter to change the setting name.  
+* Click on the far left icon in front of the Modifier to expand and view the settings.
+* Adjust the following particle settings parameters:
+  * ``Emission`` section:
+    * Set ``Emission`` number to *200*. This is the total number of particles that will be populated on the terrain object.
+    * Uncheck ``Even distribution``.
+  * ``Rotation`` section:
+    * Activate ``Rotation``.
+    * Set ``Initial Rotation`` to *ObjectY*
+  * ``Physics`` section:
+    * Select the *None* option
+  * ``Render`` section:
+    * Activate the *Object* option.
+    * Select *EA19m* for the ``Dupli Object`` parameter.
+    * Set the ``Size`` to *1.20* and the ``Random Size`` to *0.20*.
+  * ``Textures`` section:
+    * Press on the ``+`` button to make a new texture.
+    * Rename the texture to *Texture1*.
+    * Press the !["alt text"](/images/icons/button_1.jpg) button to adjust the texture parameters in ``Textures`` tab.
+* Now you are automatically routed to the Texture tab.
+  * In the image section:
+    * Click on ``Open`` and browse to select *class1.png* from the *sample_data* folder. You should be able to see the Trees are planted according to the texture pattern.
+
+Replicating the procedure for other textures.
+To plant the other two species:
