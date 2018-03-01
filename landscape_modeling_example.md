@@ -21,6 +21,9 @@ __GUI__
     * Expand the ``Nodes`` section > Click on ``Use Nodes`` to enable modifying Sun parameters.
     * Set the ``Strength`` parameter to 6.00
 
+|![Blender Viewport](images/example_landscape/figure_lamp.JPG) Changing the lamp elevation|
+|:---:|
+
 __Python editor__
 ```python
 import bpy
@@ -44,8 +47,6 @@ lamp.node_tree.nodes["Emission"].inputs[1].default_value = 6
 bpy.context.scene.render.engine = 'CYCLES'
 ```
 
-|![Blender Viewport](images/example_landscape/figure_lamp.JPG) Changing the lamp elevation|
-|:---:|
 
 ### Setting up coordinate system
 __`GUI`__
