@@ -156,9 +156,9 @@ Blender's default settings are set to optimize viewport rendering performance an
 Notice that the barks and trees have material but the leafs are shown as rectangular surfaces with a black silhouette. To show the leaves properly we create a *Mix Shader* composed of a *Transparent BSDF* and a *Diffuse BSDF*. In this way we assign the transparent Black areas in the leaf image as transparent and the actual leaf part of the image will make up the transparent. This technique is called *Alpha mapping* which is a computationally cheap way to create realistic trees without modeling the complex leaf geometry. This time we will create the material with ``Properties`` editor.
 
 <p align="center"><br/>
-    <img src="images/example_landscape/tree_1.JPG" alt="my alt text" width=330/>
+    <img src="images/example_landscape/tree\.JPG" alt="my alt text" width=330/>
     &nbsp;&nbsp;&nbsp;
-    <img src="images/example_landscape/tree_2.JPG alt="my alt text" width=330/>
+    <img src="images/example_landscape/tree_2.JPG alt="my alt text" width=330/><br/>
     Tree leaves before (left) and after (right) alpha mapping
 </p><br/>
 
@@ -184,11 +184,11 @@ Notice that the barks and trees have material but the leafs are shown as rectang
 * Save the Blender file and name it *tree.Blend*
 
 <p align="center"><br/>
-  <img src="images/example_landscape/anim_mat_tree.gif" width=300/>
+  <img src="images/example_landscape/anim_mat_tree.gif" width=300/><br/>
   Alpha mapping procedure
 </p><br/>
 
 <p align="center"><br/>
-  <img src="images/example_landscape/nodes.JPG" alt="my alt text" width=500/>
+  <img src="images/example_landscape/nodes.JPG" alt="my alt text" width=500/><br/>
   Node editor view of the tree material
 </p><br/>
