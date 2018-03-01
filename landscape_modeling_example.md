@@ -153,13 +153,12 @@ Blender's default settings are set to optimize viewport rendering performance an
   * Go to ``Properties`` editor > ``Object`` (the cube icon) > in the `` Transform`` panel ``Rotation`` section, set ``X`` parameter to *0* .
 
 #### 2.2. Shading the trees
-Notice that the barks and trees have material but the leafs are shown as rectangular surfaces with a black silhouette. To show the leaves properly we create a *Mix Shader* composed of a *Transparent BSDF* and a *Diffuse BSDF*. In this way we assign the transparent Black areas in the leaf image as transparent and the actual leaf part of the image will make up the transparent. This technique is called *Alpha mapping* which is a computationally cheap way to create realistic trees without modeling the complex leaf geometry. This time we will create the material with ``Properties`` editor. 
+Notice that the barks and trees have material but the leafs are shown as rectangular surfaces with a black silhouette. To show the leaves properly we create a *Mix Shader* composed of a *Transparent BSDF* and a *Diffuse BSDF*. In this way we assign the transparent Black areas in the leaf image as transparent and the actual leaf part of the image will make up the transparent. This technique is called *Alpha mapping* which is a computationally cheap way to create realistic trees without modeling the complex leaf geometry. This time we will create the material with ``Properties`` editor.
 
 <p align="center"><br/>
-  <span style="display:block;text-align:center">
-  <img src="images/tree_1.jpg" alt="my alt text" width=330/>
+  <img src="images/tree_1.jpg" width=330/>
   &nbsp;&nbsp;&nbsp;
-  <img src="images/tree_2.jpg" alt="my alt text" width=330/>
+  <img src="images/tree_2.jpg" width=330/>
   Tree leaves before (left) and after (right) alpha mapping
 </p><br/>
 
@@ -185,7 +184,6 @@ Notice that the barks and trees have material but the leafs are shown as rectang
 * Save the Blender file and name it *tree.Blend*
 
 <p align="center"><br/>
-  <span style="display:block;text-align:center">
   <img src="images/example_landscape/anim_mat_tree.gif" alt="my alt text" width=300/>
   Alpha mapping procedure
 </p><br/>
