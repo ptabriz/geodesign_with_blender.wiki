@@ -206,7 +206,7 @@ In this step, we use ``Particle Systems Modifier`` to populate trees on the terr
 ##### a. Appending the trees to the blender scene
 
 * Open *landscape_example.blend*
-* From 3D view bottom header ``Layer selector`` ![](/images/icons/button_2.jpg)> select the second slot located on the right side of the active layer. If you have a full keyboard, you can also toggle between layers using keyboard numbers.  
+* From 3D view bottom header ``Layer selector`` !["alt text"](/images/icons/button_2.jpg)> select the second slot located on the right side of the active layer. If you have a full keyboard, you can also toggle between layers using keyboard numbers.  
 * Go to ``File`` > ``Append`` > browse and find *EA_19.blend* > go to *Objects* folder and select EA19m. The tree should be now appended and visible in the scene and outliner.
 * Now go back to layer 1 (using bottom header or keyboard number 1) and select the terrain object.
 
