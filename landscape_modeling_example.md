@@ -90,15 +90,13 @@ __`GUI`__
     Grass material shown in properties editor (left) and node editor (right)
 </p><br/>
 
-
-
-<figure><br/>
-    <span style="display:block;text-align:center">
+<p align="center"><br/>
     <img src="images/example_landscape/terrain.JPG" alt="my alt text" width=330/>
     &nbsp;&nbsp;&nbsp;
     <img src="images/example_landscape/terrain_2.JPG" alt="my alt text" width=330/>
-</figure><br/>
-Terrain object before (left) and after the material assignment
+    Terrain object before (left) and after the material assignment
+</p><br/>
+
 
 ### 2. Modeling water surface
 #### 2.1. Importing the terrain surface
@@ -121,25 +119,15 @@ For shading the water object, we use a more complex material that is composed of
 * Now arrange and link the editors to acquire a node network similar to that of the figure below.
 * Zoom to a location near water and change the viewport shading mode to *Render*.
 
-  <figure><br/>
-    <span style="display:block;text-align:center">
+<p align="center"><br/>
     <img src="images/example_landscape/nodes_water.JPG" alt="my alt text" width=700/>
-    <figcaption>
     Node network of Water material
-    </figcaption>
-  </figure><br/>
+</p><br/>
 
-
-
-
-  <figure><br/>
-    <span style="display:block;text-align:center">
+<p align="center"><br/>
     <img src="images/example_landscape/render_water.JPG" alt="my alt text" width=700/>
-    <figcaption>
     Low sample Viewport rendering of the water surface
-
-    </figcaption>
-  </figure><br/>
+</p><br/>
 
 ### 3. Modeling vegetation
 Blender's default settings are set to optimize viewport rendering performance and thus transparency parameters are set to minimum. Thus, Before modeling the vegetation we adjust the Blender setting to ensure that the alpha maps are properly displayed on screen.
@@ -165,15 +153,15 @@ Blender's default settings are set to optimize viewport rendering performance an
   * Go to ``Properties`` editor > ``Object`` (the cube icon) > in the `` Transform`` panel ``Rotation`` section, set ``X`` parameter to *0* .
 
 #### 2.2. Shading the trees
-Notice that the barks and trees have material but the leafs are shown as rectangular surfaces with a black silhouette. To show the leaves properly we create a *Mix Shader* composed of a *Transparent BSDF* and a *Diffuse BSDF*. In this way we assign the transparent Black areas in the leaf image as transparent and the actual leaf part of the image will make up the transparent. This technique is called *Alpha mapping* which is a computationally cheap way to create realistic trees without modeling the complex leaf geometry.
+Notice that the barks and trees have material but the leafs are shown as rectangular surfaces with a black silhouette. To show the leaves properly we create a *Mix Shader* composed of a *Transparent BSDF* and a *Diffuse BSDF*. In this way we assign the transparent Black areas in the leaf image as transparent and the actual leaf part of the image will make up the transparent. This technique is called *Alpha mapping* which is a computationally cheap way to create realistic trees without modeling the complex leaf geometry. This time we will create the material with ``Properties`` editor. 
 
-<figure><br/>
+<p align="center"><br/>
   <span style="display:block;text-align:center">
-  <img src="images/tree_1.jpg" alt="my alt text" width=300/>
-  <img src="images/tree_2.jpg" alt="my alt text" width=300/>
-  <figcaption>
-  Tree leaves before (left) and after (right) alpha mapping  </figcaption>
-</figure><br/>
+  <img src="images/tree_1.jpg" alt="my alt text" width=330/>
+  &nbsp;&nbsp;&nbsp;
+  <img src="images/tree_2.jpg" alt="my alt text" width=330/>
+  Tree leaves before (left) and after (right) alpha mapping
+</p><br/>
 
 * Change viewport display mode to ``Material``.
 * Go to ``Properties tab`` > ``Material`` and select *Leaf*.
@@ -196,18 +184,13 @@ Notice that the barks and trees have material but the leafs are shown as rectang
 * You can repeat this procedure using nodes editor.
 * Save the Blender file and name it *tree.Blend*
 
-<figure><br/>
+<p align="center"><br/>
   <span style="display:block;text-align:center">
   <img src="images/example_landscape/anim_mat_tree.gif" alt="my alt text" width=300/>
-  <figcaption>
   Alpha mapping procedure
-  </figcaption>
-</figure><br/>
+</p><br/>
 
-<figure><br/>
-  <span style="display:block;text-align:center">
+<p align="center"><br/>
   <img src="images/example_landscape/nodes.jpg" alt="my alt text" width=500/>
-  <figcaption>
   Node editor view of the tree material
-  </figcaption>
-</figure><br/>
+</p><br/>
