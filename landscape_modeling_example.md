@@ -83,13 +83,15 @@ __`GUI`__
   *  Click on ``Open`` and navigate to the folder *sample_data/textures/* > Select *grass.jpg*.
 
 
-<figure><br/>
-    <span style="display:block;text-align:center">
+<p align="center">
     <img src="images/example_landscape/material_terrain.JPG" alt="my alt text" width=200/>
     &nbsp;&nbsp;&nbsp;
     <img src="images/example_landscape/node_terrain.JPG" alt="my alt text" width=445/>
-</figure><br/>
     Grass material shown in properties editor (left) and node editor (right)
+</p><br/>
+
+
+
 <figure><br/>
     <span style="display:block;text-align:center">
     <img src="images/example_landscape/terrain.JPG" alt="my alt text" width=330/>
