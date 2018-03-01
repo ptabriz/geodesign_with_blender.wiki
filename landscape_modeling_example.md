@@ -1,0 +1,220 @@
+# Landscape modeling example
+
+###1. Modeling the terrain
+    i. Importing the terrain raster
+    ii. Shading the terrain
+###2. Modeling the vegetation
+    i. Importing the and shading Xfrog trees
+    ii. Using particle system to populate trees
+    iii. Controlling particle population using texture and vertex groups
+
+### Setting up the scene
+__GUI__
+* Run Blender and open the file "Example_Landscape.blend".
+* Select the default ``Cube`` object in 3D viewport and delete it (right-click on the object > press delete > ok )
+* Set ``render engine`` to "Cycles". You can find it in the top header, the default is "Blender Render"
+* To increase the _Lamp_ elevation and change the Lamp type to "Sun" for appropriate lighting:
+    * Left click on the ``Lamp`` object in ``Ouliner`` (on the right side wih objects' list) to select it
+    * Go to ``Properties editor`` > ``Object`` (the orange cube icon) > ``Transform`` section > in the ``Location`` matrix, change the *Z* value to 1000 (see below figure if needed)
+* To change lamp type to Sun and increase the emission:
+    * In ``Properties editor`` > ``Lamp`` (two icons to the right of the ``Object`` icon) > expand the ``Lamp`` section > Change lamp type to *Sun*
+    * Expand the ``Nodes`` section > Click on ``Use Nodes`` to enable modifying Sun parameters.
+    * Set the ``Strength`` parameter to 6.00
+
+__Python editor__
+```python
+import bpy
+# remove the cube
+cube = bpy.data.objects["Cube"]
+cube.select = True
+bpy.ops.object.delete()
+
+# change lamp type and elevation
+import bpy
+lamp = bpy.data.lamps["Lamp"]
+lamp.type = "SUN"
+lampObj = bpy.data.objects["Lamp"]
+lampObj.location[2] = 1000
+
+# Setup node editor for lamp and increase the lamp power
+lamp.use_nodes = True
+lamp.node_tree.nodes["Emission"].inputs[1].default_value = 6
+
+# Set render engine to cycles
+bpy.context.scene.render.engine = 'CYCLES'
+```
+
+|![Blender Viewport](images/example_landscape/figure_lamp.JPG) Changing the lamp elevation|
+|:---:|
+
+### Setting up coordinate system
+__`GUI`__
+
+ Note: Before proceeding with this step make sure that BlenderGIS addon is already setup and NAD83(HARN) has been defined in the setup preferences.
+* Find and click on GIS addon’s interface in 3D viewport’s left toolbar. In the “Geoscene” section , click on the gear shape icon and switch to NAD83(HARN), click ok.
+<figure><br/>
+  <span style="display:block;text-align:center">
+  <img src="images/example_landscape/addon_toolbar_1.JPG" alt="my alt text" width=300/>
+  &nbsp;&nbsp;&nbsp;
+  <img src="images/example_landscape/import_geo_raster.JPG" alt="my alt text" width=255/>
+
+  <figcaption>
+  Georeferencing setup in Blender GIS (left) Georaster import parameters (right)
+
+  </figcaption>
+</figure><br/>
+
+### 1. Modeling the terrain
+#### 1.1. Importing the terrain surface
+In this example, we use BlenderGIS import function to import a terrain model with a geotiff format (.tif) and NAD1983 projection.
+
+__`GUI`__
+* Go to ``file`` > ``import`` > ``Georeferenced Raster``
+* On the bottom left side of the window find  ``Mode`` and select ``As DEM``
+* Set ``subdivision`` to *Subsurf* and select *NAD83(HARN)* for georeferencing
+* Browse to the *Sample data* folder and select 'terrain.tif'
+* Click on ``Import georaster`` on the top right header
+* If all the steps are followed correctly, you should be able to see the terrain in 3D view window
+
+#### 1.2. Shading the terrain surface
+
+* Change viewport display mode to ``Material``.
+* Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Grass*.
+* To create the Mix Shader:
+  *  In the ``Surface`` panel notice that the ``Diffuse BSDF`` shader is selected by defaults as the surface shader.
+  *  Click on the radio button in front of the ``Color`` parameter to open a drop-down. From the second column, select *Image Texture*.
+  *  Click on ``Open`` and navigate to the folder *sample_data/textures/* > Select *grass.jpg*.
+
+
+<figure><br/>
+    <span style="display:block;text-align:center">
+    <img src="images/example_landscape/material_terrain.JPG" alt="my alt text" width=230/>
+    &nbsp;&nbsp;&nbsp;
+    <img src="images/example_landscape/node_terrain.JPG" alt="my alt text" width=510/>
+    <figcaption>
+    Grass material shown in properties editor (left) and node editor (right)
+    </figcaption>
+</figure><br/>
+
+<figure><br/>
+    <span style="display:block;text-align:center">
+    <img src="images/example_landscape/terrain.JPG" alt="my alt text" width=400/>
+    &nbsp;&nbsp;&nbsp;
+    <img src="images/example_landscape/terrain_2.JPG" alt="my alt text" width=400/>
+    <figcaption>
+    Terrain object before (left) and after the material assignment (right)
+    </figcaption>
+</figure><br/>
+
+
+### 2. Modeling water surface
+#### 2.1. Importing the terrain surface
+* Repeat the raster import procedure described in 1.1 to import the water surface using *water.tif*.
+* Select the *Water* object.
+* Move the object 6 meters in minus Z direction to so that the object fits the depression.
+#### 2.1. Shading the water surface
+For shading the water object, we use a more complex material that is composed of several shaders to mimic the color, reflection, wave and ripple characteristics of the actual water surface. This time we use the Node editor to design the material.
+
+* Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Water*.
+* In the Node editor, bottom header use ``Add`` menu to add the following nodes:
+   * ``Add`` > ``Shader`` > ``Transparent BSFD`` to create the surface transparency.
+   * ``Add`` > ``Shader`` > ``Glossy BSDF``to create the surface reflection. Select a very light blue for the color that represents the water color.  
+   * ``Add`` > ``Texture`` > ``Wave BSDF`` to create the waves.    
+   * ``Add`` > ``Texture`` > ``Noise BSDF`` to create the ripple. Set ``Scale`` to *100* and distortion to *4.50*    
+   * ``Add`` > ``Convertor`` > ``Math`` to exaggerate the wave effect.  Select *Multiply* with value of *3*.
+   * ``Add`` > ``Convertor`` > ``Math`` to exaggerate the ripple effect . Select *Multiply* with value of *12*.
+   * ``Add`` > ``Shader`` > ``Mix`` to combine the surface properties (glossiness and transparency). Set the ``Fac`` to *0.591*
+   * ``Add`` > ``Color`` > ``MixRGB``  to combine the displacement properties (wave and ripple). Set the ``Fac`` to *0.345*
+* Now arrange and link the editors to acquire a node network similar to that of the figure below.
+* Zoom to a location near water and change the viewport shading mode to *Render*.
+
+  <figure><br/>
+    <span style="display:block;text-align:center">
+    <img src="images/example_landscape/nodes_water.JPG" alt="my alt text" width=700/>
+    <figcaption>
+    Node network of Water material
+    </figcaption>
+  </figure><br/>
+
+
+
+
+  <figure><br/>
+    <span style="display:block;text-align:center">
+    <img src="images/example_landscape/render_water.JPG" alt="my alt text" width=700/>
+    <figcaption>
+    Low sample Viewport rendering of the water surface
+
+    </figcaption>
+  </figure><br/>
+
+### 3. Modeling vegetation
+Blender's default settings are set to optimize viewport rendering performance and thus transparency parameters are set to minimum. Thus, Before modeling the vegetation we adjust the Blender setting to ensure that the alpha maps are properly displayed on screen.
+
+* In the ``Blender User Preferences`` (Alt + Ctrl + U)> ``System`` :
+  * In ``General`` section > adjust ``DPI`` to increase/decrease icon size based on your preferences and monitor resolution.
+  * In ``OpenGL``section > deactivate ``Mipmaps`` , ``GPU Mipmap Generation``, and ``16Bit Float Textures``.
+  * Set ``Selection`` to Automatic.
+  * Set ``Anistropic filtering`` to Off.
+  * Set ``Window Draw Method`` to Automatic and No MultiSample.
+  * Deactivate ``Text Anti-aliasing``.
+  * In ``Texture`` section set ``Texture limit size`` to Off.
+  * Set ``Images Draw Method`` to GLSL.
+* Click on ``Save User Settings`` on the bottom left corner of user preferences.
+*
+
+#### 2.1. Importing Xfrog trees
+* Open Blender and delete the default cube object.
+* Change the render engine to ``Cycles Render``.
+* From ``File`` > ``import`` > select ``Wavefront(.obj)`` > browse to sample data folder and select *EA19m.obj* > press enter. The tree object should appear in the 3D view.
+* You can see that the tree object is 90 degrees rotated. To rotate it back into the vertical position
+  * Right-click on the object to select and activate it.
+  * Go to ``Properties`` editor > ``Object`` (the cube icon) > in the `` Transform`` panel ``Rotation`` section, set ``X`` parameter to *0* .
+
+#### 2.2. Shading the trees
+Notice that the barks and trees have material but the leafs are shown as rectangular surfaces with a black silhouette. To show the leaves properly we create a *Mix Shader* composed of a *Transparent BSDF* and a *Diffuse BSDF*. In this way we assign the transparent Black areas in the leaf image as transparent and the actual leaf part of the image will make up the transparent. This technique is called *Alpha mapping* which is a computationally cheap way to create realistic trees without modeling the complex leaf geometry.
+
+<figure><br/>
+  <span style="display:block;text-align:center">
+  <img src="images/tree_1.jpg" alt="my alt text" width=300/>
+  <img src="images/tree_2.jpg" alt="my alt text" width=300/>
+  <figcaption>
+  Tree leaves before (left) and after (right) alpha mapping  </figcaption>
+</figure><br/>
+
+* Change viewport display mode to ``Material``.
+* Go to ``Properties tab`` > ``Material`` and select *Leaf*.
+* Click on the ``X`` button to vacate the material slot. <span style="color:red">``Note``</span>: If you click on ``-`` button you will lose the material slot that has been assigned to leaf objects.
+*  Press `` + New`` button to create a new Material. Rename the Material to *Leaf*.
+* To create the Mix Shader:
+  *  From the ``Surface`` panel, Surface drop down select *Mix Shader*
+  *  Click on the radio button in the ``Fac`` parameter to open a drop-down. From the second column, select *Image Texture*.
+  *  Click on ``Open`` and navigate to the folder *sample data/EA19m/* > Select *EA10lef.tif* .
+* To create the Transparent Shader:
+   *  From the Second ``Shader`` drop down select *Transparent BSDF*
+* To create the Diffuse Shader:
+  *  From the first ``Shader`` drop down select *Diffuse BSDF*.
+  *  Click on the radio button in the ``Color`` parameter to open a drop-down. From the second column, select *Image Texture*.
+  *  Click on ``Open`` and navigate to the folder *sample data/EA19m/* > Select *EA10lef.tif* .
+* To adjust the alpha display parameters:
+    * Go to ``Settings`` section and decrease the ``Alpha`` parameter in ``Viewport Color`` to *0.00*.
+* Select ``Viewport Shading`` to ``Render`` to see the tree object rendered.
+* Assign one of the viewports to ``Node Editor`` to explore the material node structure.   
+* You can repeat this procedure using nodes editor.
+* Save the Blender file and name it *tree.Blend*
+
+<figure><br/>
+  <span style="display:block;text-align:center">
+  <img src="images/example_landscape/anim_mat_tree.gif" alt="my alt text" width=300/>
+  <figcaption>
+  Alpha mapping procedure
+  </figcaption>
+</figure><br/>
+
+<figure><br/>
+  <span style="display:block;text-align:center">
+  <img src="images/example_landscape/nodes.jpg" alt="my alt text" width=500/>
+  <figcaption>
+  Node editor view of the tree material
+  </figcaption>
+</figure><br/>
