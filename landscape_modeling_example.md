@@ -58,10 +58,9 @@ __`GUI`__
   <img src="images/example_landscape/addon_toolbar_1.JPG" alt="my alt text" width=300/>
   &nbsp;&nbsp;&nbsp;
   <img src="images/example_landscape/import_geo_raster.JPG" alt="my alt text" width=255/>
-  <figcaption>
-  Georeferencing setup in Blender GIS (left) Georaster import parameters (right)
-  </figcaption>
+  
 </figure><br/>
+.center[Georeferencing setup in Blender GIS (left) Georaster import parameters (right)]
 
 ### 1. Modeling the terrain
 #### 1.1. Importing the terrain surface
