@@ -57,10 +57,9 @@ __`GUI`__
   <span style="display:block;text-align:center">
   <img src="images/example_landscape/addon_toolbar_1.JPG" alt="my alt text" width=300/>
   &nbsp;&nbsp;&nbsp;
-  <img src="images/example_landscape/import_geo_raster.JPG" alt="my alt text" width=255/>
-  
+  <img src="images/example_landscape/import_geo_raster.JPG" alt="my alt text" width=255/>  
 </figure><br/>
-.center[Georeferencing setup in Blender GIS (left) Georaster import parameters (right)]
+Georeferencing setup in Blender GIS (left) Georaster import parameters (right)
 
 ### 1. Modeling the terrain
 #### 1.1. Importing the terrain surface
@@ -96,9 +95,9 @@ __`GUI`__
 
 <figure><br/>
     <span style="display:block;text-align:center">
-    <img src="images/example_landscape/terrain.JPG" alt="my alt text" width=400/>
+    <img src="images/example_landscape/terrain.JPG" alt="my alt text" width=300/>
     &nbsp;&nbsp;&nbsp;
-    <img src="images/example_landscape/terrain_2.JPG" alt="my alt text" width=400/>
+    <img src="images/example_landscape/terrain_2.JPG" alt="my alt text" width=300/>
     <figcaption>
     Terrain object before (left) and after the material assignment (right)
     </figcaption>
