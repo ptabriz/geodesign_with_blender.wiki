@@ -142,7 +142,7 @@ Blender's default settings are set to optimize viewport rendering performance an
   * In ``Texture`` section set ``Texture limit size`` to Off.
   * Set ``Images Draw Method`` to GLSL.
 * Click on ``Save User Settings`` on the bottom left corner of user preferences.
-*
+
 
 #### 2.1. Importing Xfrog trees
 * Open Blender and delete the default cube object.
@@ -159,6 +159,7 @@ Notice that the barks and trees have material but the leafs are shown as rectang
   <img src="images/tree_1.jpg" width=330/>
   &nbsp;&nbsp;&nbsp;
   <img src="images/tree_2.jpg" width=330/>
+
   Tree leaves before (left) and after (right) alpha mapping
 </p><br/>
 
@@ -184,7 +185,8 @@ Notice that the barks and trees have material but the leafs are shown as rectang
 * Save the Blender file and name it *tree.Blend*
 
 <p align="center"><br/>
-  <img src="images/example_landscape/anim_mat_tree.gif" alt="my alt text" width=300/>
+  <img src="images/example_landscape/anim_mat_tree.gif" width=300/>
+  
   Alpha mapping procedure
 </p><br/>
 
