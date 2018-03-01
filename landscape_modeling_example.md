@@ -158,7 +158,7 @@ Notice that the barks and trees have material but the leafs are shown as rectang
 <p align="center"><br/>
     <img src="images/example_landscape/tree_1.JPG" alt="my alt text" width=330/>
     &nbsp;&nbsp;&nbsp;
-    <img src="images/example_landscape/tree_2.JPG alt="my alt text" width=330/><br/>
+    <img src="images/example_landscape/tree_2.JPG alt="my alt text" width=330/>
     Tree leaves before (left) and after (right) alpha mapping
 </p><br/>
 
