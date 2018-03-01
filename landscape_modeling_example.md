@@ -46,8 +46,6 @@ lamp.node_tree.nodes["Emission"].inputs[1].default_value = 6
 # Set render engine to cycles
 bpy.context.scene.render.engine = 'CYCLES'
 ```
-
-
 ### Setting up coordinate system
 __`GUI`__
 
@@ -81,7 +79,6 @@ __`GUI`__
   *  In the ``Surface`` panel notice that the ``Diffuse BSDF`` shader is selected by defaults as the surface shader.
   *  Click on the radio button in front of the ``Color`` parameter to open a drop-down. From the second column, select *Image Texture*.
   *  Click on ``Open`` and navigate to the folder *sample_data/textures/* > Select *grass.jpg*.
-
 
 <p align="center">
     <img src="images/example_landscape/material_terrain.JPG" alt="my alt text" width=200/>
@@ -192,3 +189,13 @@ Notice that the barks and trees have material but the leafs are shown as rectang
   <img src="images/example_landscape/nodes.JPG" alt="my alt text" width=500/><br/>
   Node editor view of the tree material
 </p><br/>
+
+#### 2.3. Planting vegetation with particle systems
+In this step, we use ``Particle Systems Modifier`` to populate trees on the terrain. We use texture files that are exported from Grass GIS to delineate the location of different vegetation species class. First, we bring in the trees we created in the previous step to our landscape Blender file. To do so we ``append`` the trees to a separate layer.
+
+* Open *landscape_example.blend*
+* From 3D view bottom header ``Layer selector`` > select the second slot located on the right side of the active layer (figure below). If you have a full keyboard, you can also toggle between layers using keyboard numbers.  
+* Go to ``File`` > ``Append`` > browse and find *EA_19.blend* > go to *Objects* folder and select EA19m. The tree should be now appended and visible in the scene and outliner.
+* Now go back to layer 1 (using bottom header or keyboard number 1) and select the terrain object.
+* Go to ``Properties editor`` > ``Modifiers tab`` > ``Add modifier`` > ``Particle_system``
+* If not expanded click on the far left icon in front of the Modifier to view the settings.
