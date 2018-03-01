@@ -10,7 +10,7 @@
 
 ### Setting up the scene
 __GUI__
-* Run Blender and open the file "Example_Landscape.blend".
+* Run Blender and open the file "example_Landscape.blend".
 * Select the default ``Cube`` object in 3D viewport and delete it (right-click on the object > press delete > ok )
 * Set ``render engine`` to "Cycles". You can find it in the top header, the default is "Blender Render"
 * To increase the _Lamp_ elevation and change the Lamp type to "Sun" for appropriate lighting:
@@ -59,6 +59,22 @@ __`GUI`__
 </figure><br/>
 Georeferencing setup in Blender GIS (left) Georaster import parameters (right)
 
+Blender's default settings are set to optimize viewport rendering performance and thus transparency parameters are set to minimum. Thus, Before modeling the vegetation we adjust the Blender setting to ensure that the alpha maps are properly displayed on screen.
+
+### Optimizing viewport display parameters.
+
+* In the ``Blender User Preferences`` (Alt + Ctrl + U)> ``System`` :
+  * In ``General`` section > adjust ``DPI`` to increase/decrease icon size based on your preferences and monitor resolution.
+  * In ``OpenGL``section > deactivate ``Mipmaps`` , ``GPU Mipmap Generation``, and ``16Bit Float Textures``.
+  * Set ``Selection`` to Automatic.
+  * Set ``Anistropic filtering`` to Off.
+  * Set ``Window Draw Method`` to Automatic and No MultiSample.
+  * Deactivate ``Text Anti-aliasing``.
+  * In ``Texture`` section set ``Texture limit size`` to Off.
+  * Set ``Images Draw Method`` to GLSL.
+* Click on ``Save User Settings`` on the bottom left corner of user preferences.
+
+
 ### 1. Modeling the terrain
 #### 1.1. Importing the terrain surface
 In this example, we use BlenderGIS import function to import a terrain model with a geotiff format (.tif) and NAD1983 projection.
@@ -94,7 +110,6 @@ __`GUI`__
     Terrain object before (left) and after the material assignment
 </p><br/>
 
-
 ### 2. Modeling water surface
 #### 2.1. Importing the terrain surface
 * Repeat the raster import procedure described in 1.1 to import the water surface using *water.tif*.
@@ -114,8 +129,8 @@ For shading the water object, we use a more complex material that is composed of
    * ``Add`` > ``Shader`` > ``Mix`` to combine the surface properties (glossiness and transparency). Set the ``Fac`` to *0.591*
    * ``Add`` > ``Color`` > ``MixRGB``  to combine the displacement properties (wave and ripple). Set the ``Fac`` to *0.345*
 * Now arrange and link the editors to acquire a node network similar to that of the figure below.
-* Zoom to a location near water and change the viewport shading mode to *Render*.
-
+* Navigate the 3D viewport to a location close to the water and change the viewport shading mode to *Render* to see how the water is rendered (it should look similar to the figure below).
+* Save the file.
 <p align="center"><br/>
     <img src="images/example_landscape/nodes_water.jpg" alt="my alt text" width=700/><br/>
     Node network of Water material
@@ -127,21 +142,17 @@ For shading the water object, we use a more complex material that is composed of
 </p><br/>
 
 ### 3. Modeling vegetation
-Blender's default settings are set to optimize viewport rendering performance and thus transparency parameters are set to minimum. Thus, Before modeling the vegetation we adjust the Blender setting to ensure that the alpha maps are properly displayed on screen.
+I this step, we distribute 3 types of species on the terrain, namely, American Linden, Weeping Willow, and Staghorn (shrubs). We use Xfrog tree models that are models are included in the *data_sample* folder as separate directories consisting of an object file (.obj), a material file (.mtl), and textures for barks and leaves. The distribution pattern (or the location of patches) of each specie is derived from GIS as a texture map (.png). Using these data we model vegetation in the following two steps.
 
-* In the ``Blender User Preferences`` (Alt + Ctrl + U)> ``System`` :
-  * In ``General`` section > adjust ``DPI`` to increase/decrease icon size based on your preferences and monitor resolution.
-  * In ``OpenGL``section > deactivate ``Mipmaps`` , ``GPU Mipmap Generation``, and ``16Bit Float Textures``.
-  * Set ``Selection`` to Automatic.
-  * Set ``Anistropic filtering`` to Off.
-  * Set ``Window Draw Method`` to Automatic and No MultiSample.
-  * Deactivate ``Text Anti-aliasing``.
-  * In ``Texture`` section set ``Texture limit size`` to Off.
-  * Set ``Images Draw Method`` to GLSL.
-* Click on ``Save User Settings`` on the bottom left corner of user preferences.
+* Importing and shading a single model of each specie.
+* Spreading the species on the terrain based on the distribution textures.
 
+<p align="center"><br/>
+    <img src="images/example_landscape/trees_patterns.jpg" alt="my alt text" width=700/>
+    Distribution textures (top) and corresponding species (bottom). From left to right American Linden, Weeping Willow, and Staghorn.  
+</p><br/>
 
-#### 2.1. Importing Xfrog trees
+#### 2.1. Importing and shading species
 * Open Blender and delete the default cube object.
 * Change the render engine to ``Cycles Render``.
 * From ``File`` > ``import`` > select ``Wavefront(.obj)`` > browse to sample data folder and select *EA19m.obj* > press enter. The tree object should appear in the 3D view.
@@ -149,7 +160,7 @@ Blender's default settings are set to optimize viewport rendering performance an
   * Right-click on the object to select and activate it.
   * Go to ``Properties`` editor > ``Object`` (the cube icon) > in the `` Transform`` panel ``Rotation`` section, set ``X`` parameter to *0* .
 
-#### 2.2. Shading the trees
+#### 2.1.1. Shading the trees
 Notice that the barks and trees have material but the leafs are shown as rectangular surfaces with a black silhouette. To show the leaves properly we create a *Mix Shader* composed of a *Transparent BSDF* and a *Diffuse BSDF*. In this way we assign the transparent Black areas in the leaf image as transparent and the actual leaf part of the image will make up the transparent. This technique is called *Alpha mapping* which is a computationally cheap way to create realistic trees without modeling the complex leaf geometry. This time we will create the material with ``Properties`` editor.
 
 <p align="center"><br/>
@@ -190,19 +201,23 @@ Notice that the barks and trees have material but the leafs are shown as rectang
   Node editor view of the tree material
 </p><br/>
 
-#### 2.3. Planting vegetation with particle systems
+#### 2.2. Planting vegetation with particle systems
 In this step, we use ``Particle Systems Modifier`` to populate trees on the terrain. We use texture files that are exported from Grass GIS to delineate the location of different vegetation species class. First, we bring in the trees we created in the previous step to our landscape Blender file. To do so we ``append`` the trees to a separate layer.
+##### a. Appending the trees to the blender scene
 
 * Open *landscape_example.blend*
 * From 3D view bottom header ``Layer selector`` ![](/images/icons/button_2.jpg)> select the second slot located on the right side of the active layer. If you have a full keyboard, you can also toggle between layers using keyboard numbers.  
 * Go to ``File`` > ``Append`` > browse and find *EA_19.blend* > go to *Objects* folder and select EA19m. The tree should be now appended and visible in the scene and outliner.
 * Now go back to layer 1 (using bottom header or keyboard number 1) and select the terrain object.
+
+##### b. creating a particle setting for one specie
+* Select *Wireframe* viewport shading mode.
 * Go to ``Properties editor`` > ``Modifiers tab`` > ``Add modifier`` > ``Particle_system``.
 * Type *Class1* in front of the ``Settings`` parameter to change the setting name.  
 * Click on the far left icon in front of the Modifier to expand and view the settings.
 * Adjust the following particle settings parameters:
   * ``Emission`` section:
-    * Set ``Emission`` number to *200*. This is the total number of particles that will be populated on the terrain object.
+    * Set ``Emission`` number to *450*. This is the total number of particles that will be populated on the terrain object.
     * Uncheck ``Even distribution``.
   * ``Rotation`` section:
     * Activate ``Rotation``.
@@ -216,10 +231,27 @@ In this step, we use ``Particle Systems Modifier`` to populate trees on the terr
   * ``Textures`` section:
     * Press on the ``+`` button to make a new texture.
     * Rename the texture to *Texture1*.
-    * Press the !["alt text"](/images/icons/button_1.jpg) button to adjust the texture parameters in ``Textures`` tab.
+    * Press the ![](/images/icons/button_1.jpg) button to adjust the texture parameters in ``Textures`` tab.
 * Now you are automatically routed to the Texture tab.
   * In the image section:
     * Click on ``Open`` and browse to select *class1.png* from the *sample_data* folder. You should be able to see the Trees are planted according to the texture pattern.
 
-Replicating the procedure for other textures.
-To plant the other two species:
+    <p align="center"><br/>
+      <img src="images/example_landscape/particle_panel.jpg" width=650/><br/>
+      Particle modifier settings (left) and particle texture settings (right)
+    </p><br/>
+
+
+##### c. Cloning an existing particle settings.
+Instead of making new particle systems for each specie or texture, we can clone existing particle setting and replace the emission object and texture.
+* To make a copy of the particle system:
+  * Select *terrain* object.
+  * Add a new particle system
+  * Click on the dropdown menu in front of the ``Settings`` and select *Class1*.
+  * You will see that a new icon with number *2* appears, indicating that currently two particle systems are using this settings. Click on 2 to make it a unique setting and name it *Class2*.
+* To replace the texture image:
+  * Now go to the textures settings and replace the texture image with *Class2.png* found in the *Sample_data* folder
+* To replace the tree with the shrub:
+  * Go to ``Render`` section > replace the object with *SH06_3*
+* Change the ``Emission`` number to 1000 so that the shrubs are distributed more densely.
+* Clone another particle system to populate the Willow trees. Use *Class3.png* for the texture and *Bl15m* as the emission object. Set the emission number to *300.*
