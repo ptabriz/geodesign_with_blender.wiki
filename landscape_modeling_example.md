@@ -1,9 +1,9 @@
 # Landscape modeling example
 
-###1. Modeling the terrain
+### 1. Modeling the terrain
     i. Importing the terrain raster
     ii. Shading the terrain
-###2. Modeling the vegetation
+### 2. Modeling the vegetation
     i. Importing the and shading Xfrog trees
     ii. Using particle system to populate trees
     iii. Controlling particle population using texture and vertex groups
