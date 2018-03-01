@@ -85,24 +85,18 @@ __`GUI`__
 
 <figure><br/>
     <span style="display:block;text-align:center">
-    <img src="images/example_landscape/material_terrain.JPG" alt="my alt text" width=230/>
+    <img src="images/example_landscape/material_terrain.JPG" alt="my alt text" width=200/>
     &nbsp;&nbsp;&nbsp;
-    <img src="images/example_landscape/node_terrain.JPG" alt="my alt text" width=510/>
-    <figcaption>
-    Grass material shown in properties editor (left) and node editor (right)
-    </figcaption>
+    <img src="images/example_landscape/node_terrain.JPG" alt="my alt text" width=445/>
 </figure><br/>
-
+    Grass material shown in properties editor (left) and node editor (right)
 <figure><br/>
     <span style="display:block;text-align:center">
     <img src="images/example_landscape/terrain.JPG" alt="my alt text" width=330/>
     &nbsp;&nbsp;&nbsp;
     <img src="images/example_landscape/terrain_2.JPG" alt="my alt text" width=330/>
-    <figcaption>
-    Terrain object before (left) and after the material assignment (right)
-    </figcaption>
 </figure><br/>
-
+Terrain object before (left) and after the material assignment
 
 ### 2. Modeling water surface
 #### 2.1. Importing the terrain surface
