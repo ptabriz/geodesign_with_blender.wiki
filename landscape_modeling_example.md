@@ -1,6 +1,6 @@
 
 <p align="center"><br/>
-    <img src="images/example_landscape/render_hero.jpg" alt="my alt text">
+    <img src="images/example_landscape/render_hero_2.jpg" alt="my alt text">
 </p><br/>
 
 
