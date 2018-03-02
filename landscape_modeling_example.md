@@ -1,4 +1,8 @@
-# Landscape modeling example
+
+<p align="center"><br/>
+    <img src="images/example_landscape/render_hero.jpg" alt="my alt text">
+</p><br/>
+
 
 ### 0. Setting up the scene
 ### 1. Modeling the terrain
@@ -273,10 +277,8 @@ Instead of making new particle systems for each specie or texture, we can clone 
 
 <p align="center"><br/>
   <img src="images/example_landscape/render_1.jpg" alt="my alt text" width=500/><br/>
-  Plan view of the Linden trees distributed based on the texture
 </p><br/>
-
 <p align="center"><br/>
   <img src="images/example_landscape/render_2.jpg" alt="my alt text" width=500/><br/>
-  Plan view of the Linden trees distributed based on the texture map
+  Viewport rendering of select perspectives views with 32 light sample/s
 </p><br/>
