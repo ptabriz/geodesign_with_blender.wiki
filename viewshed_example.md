@@ -23,7 +23,7 @@ There are two ways to complete the example; Scripting method (using blender's Py
 
 The first step is to clean the scene and setup rendering and lighting parameters.
 __`GUI`__
-* Run Blender and open the file *Example_A.blend*.
+* Run Blender and open the file *example_viewshed.blend*.
 * Select the default __Cube__ object in 3D viewport and delete it (right-click on the object ‣  press delete ‣  ok )
 * Make sure that the __render engine__ is set to "Cycles". You can find it in the top header, the default is *Blender Render*
 * To increase the Lamp elevation and change the Lamp type to __Sun__ for appropriate lighting:
@@ -57,7 +57,7 @@ lamp.node_tree.nodes["Emission"].inputs[1].default_value = 6
 bpy.context.scene.render.engine = 'CYCLES'
 ```
 
-|![Blender Viewport](img/figure_lamp.JPG) Changing the lamp elevation|
+|![Blender Viewport](images/example_viewshed/figure_lamp.JPG) Changing the lamp elevation|
 |:---:|
 
 ### II. Georeferencing the Blender Scene
@@ -78,17 +78,17 @@ Before setting up the coordinate reference system of the Blender scene and confi
 * Select __OK__ and close the User Preferences window
 
 
-|![Blender Viewport](img/install_addon.gif) Installing addon and setting up Coordinate System|
+|![Blender Viewport](images/example_viewshed/install_addon.gif) Installing addon and setting up Coordinate System|
 |:---:|
 
-[Learn more](https://github.com/domlysz/BlenderGIS/wiki/Gereferencing-management) about Georefencing management in Blender
+[Learn more](https://github.com/domlysz/BlenderGIS/wiki/Gereferencing-management) about Georeferencing management in Blender
 
 #### Setting up the scene coordinate system
 __`GUI`__
 
 * Find and click on GIS addon’s interface in 3D viewport’s left toolbar. In the “Geoscene” panel , click on the gear shape icon and switch to NAD83(HARN), click ok.
 
-|![Blender Viewport](img/addon_toolbar_1.JPG) <br> Georeferencing setup in Blender GIS |
+|![Blender Viewport](images/example_viewshed/addon_toolbar_1.JPG) <br> Georeferencing setup in Blender GIS |
 |:---:|
 
 ### III. Importing digital surface model
@@ -104,7 +104,7 @@ __`GUI`__
 * Click on __Import georaster__ on the top right header
 * If all the steps are followed correctly, you should be able to see the terrain in 3D view window
 
-|![Blender Viewport](img/import_geo_raster.JPG) <br> Georaster import parameters|
+|![Blender Viewport](images/example_viewshed/import_geo_raster.JPG) <br> Georaster import parameters|
 |:---:|
 
 __`Python editor`__
@@ -141,7 +141,7 @@ bpy.ops.mesh.subdivide(number_cuts=4, smoothness=0.2)
 bpy.ops.object.mode_set(mode='OBJECT')
 ```
 
-|![Blender Viewport](img/figure_1_left.JPG) DSM surface after importing|![Blender Viewport](img/figure_1_right.JPG) DSM surface after subdivision|
+|![Blender Viewport](images/example_viewshed/figure_1_left.JPG) DSM surface after importing|![Blender Viewport](images/example_viewshed/figure_1_right.JPG) DSM surface after subdivision|
 |:---:|:---:|
 
 ___________________
@@ -158,7 +158,7 @@ __`GUI`__
    * Activate __Object name from field__ and in field panel select __Name__, you should be able to see 4 the points on the surface and 4 objects added to the Outliner with the names *Viewshed_1, Viewshed_2,Viewshed_3, Viewshed_4*
    * Select __OK__
 
-|![Blender Viewport](img/shape_import.JPG) <br> Blender Gis shape import dialogue|
+|![Blender Viewport](images/example_viewshed/shape_import.JPG) <br> Blender Gis shape import dialogue|
 |:---:|
 
 __`Python editor`__
@@ -186,7 +186,7 @@ __`GUI`__
     * Repeat this process for each Viewshed and each Sphere
     * You should now have 4 spheres aligned on the imported viewshed points.
 
-|![Blender Viewport](img/location_sphere.JPG) <br> UV Sphere toolbar|![Blender Viewport](img/add_sphere.JPG) <br> Object transform panel in properties editor|
+|![Blender Viewport](images/example_viewshed/location_sphere.JPG) <br> UV Sphere toolbar|![Blender Viewport](images/example_viewshed/add_sphere.JPG) <br> Object transform panel in properties editor|
 |:---:|:---:|
 
 __`Python editor`__
@@ -202,7 +202,7 @@ for obj in bpy.data.objects:
         sphere.name = "Sphere" + obj.name[-2:]
 ```
 
-|![Blender Viewport](img/spheres.JPG) <br> 4 spheres representing observation points|
+|![Blender Viewport](images/example_viewshed/spheres.JPG) <br> 4 spheres representing observation points|
 |:---:|
 
 #### Generating 4 copies of the surface and viewpoint spheres
@@ -250,11 +250,11 @@ loc = sphere4Obj.location
 sphere4Obj.location = (loc[0],loc[1]-750, loc[2])
 ```
 
-|![Blender Viewport](img/figure2.JPG) Replicated models|
+|![Blender Viewport](images/example_viewshed/figure2.JPG) Replicated models|
 |:---:|
 
 ### V. Shading the scene
-Now we will create a mixed material to combine Orthophoto and viewshed maps. We will use emission shaders to show viewsheds as glowing surfaces. For doing that we have created grayscale viewshed maps with black background, emmission shader assigns greater light emmission power to the lighter pixels.
+Now we will create a mixed material to combine Orthophoto and viewshed maps. We will use emission shaders to show viewsheds as glowing surfaces. For doing that we have created grayscale viewshed maps with black background, emission shader assigns greater light emission power to the lighter pixels.
 
 __`GUI`__
 * Make sure that the __Render engine__ is set to *Cycles* and 3D viewport __Shading__ is set to *Material*
@@ -278,10 +278,8 @@ Now notice how the material logic and workflow is represented in Node editor. Yo
     * Now either from the Node editor or in the Material tab change the emmission texture to "viewshed_2_1.png"
     * Repeat the same procedure for two other surfaces.
 
-|![Blender Viewport](img/figure_3_left.JPG) Node editor and Properties panel|
+|![Blender Viewport](images/example_viewshed/figure_3_left.JPG) Node editor and Properties panel|
 |:---:|
-
-
 
 __`Python editor`__
 ``` Python
@@ -344,7 +342,7 @@ for obj in bpy.data.objects:
         links.new (mixShaderNode.outputs["Shader"], outputNode.inputs["Surface"])
 
 ```
-|![Blender Viewport](img/figure_4.JPG) Viewshed and Orthophoto draped on DSM surface using Mix shader |
+|![Blender Viewport](images/example_viewshed/figure_4.JPG) Viewshed and Orthophoto draped on DSM surface using Mix shader |
 |:---:|
 
 #### Shading Viewpoints
@@ -373,11 +371,10 @@ for obj in bpy.data.objects:
         nodes[1].inputs[0].default_value = (.8, .3, 0, 1)
         obj.select = False
 ```
-|![Blender Viewport](img/finale.JPG) <br> Viewport render of the viewshed |
+|![Blender Viewport](images/example_viewshed/finale.JPG) <br> Viewport render of the viewshed |
 |:---:|
 
 ### VI. modeling made easy
-
 
 Now lets try to run the entire procedure with a python file using __Text editor__ and __Python console__  
 `‣ GUI`
