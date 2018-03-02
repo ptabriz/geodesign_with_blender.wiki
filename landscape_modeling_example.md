@@ -117,10 +117,12 @@ __`GUI`__
     <img src="images/example_landscape/render_water.JPG" alt="my alt text" width=700/>
     Low sample Viewport rendering of the water surface
 </p><br/>
+
 #### 2.1. Importing the water raster
 * Repeat the raster import procedure described in 1.1 to import the water surface using *water.tif*.
 * Select the *Water* object.
 * Move the object 6 meters in minus Z direction to so that the object fits the depression.
+
 #### 2.1. Shading the water surface
 For shading the water object, we use a more complex material that is composed of several shaders to mimic the color, reflection, wave and ripple characteristics of the actual water surface. This time we use the Node editor to design the material.
 
