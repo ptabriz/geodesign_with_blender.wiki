@@ -9,9 +9,6 @@ The reason that we focus on this specific module is that routine monitoring libr
 
 The data can be transferred locally or over network, using simple file copy or more advanced methods like sockets. As an example, the following video shows a real-time coupling with GRASS GIS. GrassGIS itself is paired with Kinect to scan the elevation and color changes in the physical model. As user interacts with the physical model, GRASS GIS runs various simulations, and exports them as raster and shape formats to a system directory. In Blender __Modal timer__ is continuously monitoring the directory to update the model based on incoming data types. Those include terrain surface (Geotiff), ponding simulation (3Dpolygon), landcover patches (3D polygon), camera location (3Dpolyline), trail (3Dpolyline).
 
-<img src="https://www.youtube.com/watch?v=akCTeknStmQ">
-
-
 __________________
 
 |![Blender Viewport](images/realtime/modal_test.gif) Modal timer example|
@@ -108,9 +105,7 @@ if __name__ == "__main__":
 -----
 
 <p align="center"><br/>
-    <<img src="images/realtime/coupling_scheme.jpg" width="270" >
-    &nbsp;&nbsp;&nbsp;
-    <img src="images/realtime/anim_viewshed.gif" width="350" >
+    <img src="images/realtime/coupling_scheme.jpg" width="500" >
 </p><br/>
 
 
