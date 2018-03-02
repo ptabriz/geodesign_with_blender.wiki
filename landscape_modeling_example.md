@@ -71,6 +71,13 @@ Blender's default settings are set to optimize viewport rendering performance an
   * Set ``Images Draw Method`` to GLSL.
 * Click on ``Save User Settings`` on the bottom left corner of user preferences.
 
+-----------
+<p align="center"><br/>
+    <img src="images/example_landscape/terrain.JPG" alt="my alt text" width=330/>
+    &nbsp;&nbsp;&nbsp;
+    <img src="images/example_landscape/terrain_2.JPG" alt="my alt text" width=330/>
+    Terrain object before (left) and after the material assignment
+</p><br/>
 
 ### 1. Modeling the terrain
 #### 1.1. Importing the terrain surface
@@ -100,11 +107,12 @@ __`GUI`__
     Grass material shown in properties editor (left) and node editor (right)
 </p><br/>
 
+
+
+-----------
 <p align="center"><br/>
-    <img src="images/example_landscape/terrain.JPG" alt="my alt text" width=330/>
-    &nbsp;&nbsp;&nbsp;
-    <img src="images/example_landscape/terrain_2.JPG" alt="my alt text" width=330/>
-    Terrain object before (left) and after the material assignment
+    <img src="images/example_landscape/render_water.JPG" alt="my alt text" width=700/>
+    Low sample Viewport rendering of the water surface
 </p><br/>
 
 ### 2. Modeling water surface
@@ -133,11 +141,7 @@ For shading the water object, we use a more complex material that is composed of
     Node network of Water material
 </p><br/>
 
-<p align="center"><br/>
-    <img src="images/example_landscape/render_water.JPG" alt="my alt text" width=700/>
-    Low sample Viewport rendering of the water surface
-</p><br/>
-
+----------------
 ### 3. Modeling vegetation
 I this step, we distribute 3 types of species on the terrain, namely, American Linden, Weeping Willow, and Staghorn (shrubs). We use Xfrog tree models that are models are included in the *data_sample* folder as separate directories consisting of an object file (.obj), a material file (.mtl), and textures for barks and leaves. The distribution pattern (or the location of patches) of each specie is derived from GIS as a texture map (.png). Using these data we model vegetation in the following two steps.
 
