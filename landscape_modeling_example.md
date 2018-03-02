@@ -1,14 +1,11 @@
 # Landscape modeling example
 
+### 0. Setting up the scene
 ### 1. Modeling the terrain
-    1.1 Importing the terrain raster
-    1.2. Shading the terrain
+### 2. Modeling the water
 ### 2. Modeling the vegetation
-    i. Importing the and shading Xfrog trees
-    ii. Using particle system to populate trees
-    iii. Controlling particle population using texture and vertex groups
 
-### Setting up the scene
+### 0. Setting up the scene
 __GUI__
 * Run Blender and open the file "example_Landscape.blend".
 * Select the default ``Cube`` object in 3D viewport and delete it (right-click on the object > press delete > ok )
@@ -111,7 +108,7 @@ __`GUI`__
 </p><br/>
 
 ### 2. Modeling water surface
-#### 2.1. Importing the terrain surface
+#### 2.1. Importing the water raster
 * Repeat the raster import procedure described in 1.1 to import the water surface using *water.tif*.
 * Select the *Water* object.
 * Move the object 6 meters in minus Z direction to so that the object fits the depression.
@@ -201,6 +198,8 @@ Notice that the barks and trees have material but the leafs are shown as rectang
   Node editor view of the tree material
 </p><br/>
 
+
+
 #### 2.2. Planting vegetation with particle systems
 In this step, we use ``Particle Systems Modifier`` to populate trees on the terrain. We use texture files that are exported from Grass GIS to delineate the location of different vegetation species class. First, we bring in the trees we created in the previous step to our landscape Blender file. To do so we ``append`` the trees to a separate layer.
 ##### a. Appending the trees to the blender scene
@@ -241,6 +240,10 @@ In this step, we use ``Particle Systems Modifier`` to populate trees on the terr
       Particle modifier settings (left) and particle texture settings (right)
     </p><br/>
 
+    <p align="center"><br/>
+      <img src="images/example_landscape/particle_plan.jpg" alt="my alt text" width=500/><br/>
+      Plan view of the Linden trees distributed based on the texture
+    </p><br/>
 
 ##### c. Cloning an existing particle settings.
 Instead of making new particle systems for each specie or texture, we can clone existing particle setting and replace the emission object and texture.
@@ -255,3 +258,18 @@ Instead of making new particle systems for each specie or texture, we can clone 
   * Go to ``Render`` section > replace the object with *SH06_3*
 * Change the ``Emission`` number to 1000 so that the shrubs are distributed more densely.
 * Clone another particle system to populate the Willow trees. Use *Class3.png* for the texture and *Bl15m* as the emission object. Set the emission number to *300.*
+
+<p align="center"><br/>
+  <img src="images/example_landscape/render_plan.jpg" alt="my alt text" width=500/><br/>
+  Plan view of the Linden trees distributed based on the texture
+</p><br/>
+
+<p align="center"><br/>
+  <img src="images/example_landscape/render_1.jpg" alt="my alt text" width=500/><br/>
+  Plan view of the Linden trees distributed based on the texture
+</p><br/>
+
+<p align="center"><br/>
+  <img src="images/example_landscape/render_2.jpg" alt="my alt text" width=500/><br/>
+  Plan view of the Linden trees distributed based on the texture map
+</p><br/>
