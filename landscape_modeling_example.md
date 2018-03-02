@@ -72,6 +72,8 @@ Blender's default settings are set to optimize viewport rendering performance an
 * Click on ``Save User Settings`` on the bottom left corner of user preferences.
 
 -----------
+### 1. Modeling the terrain
+
 <p align="center"><br/>
     <img src="images/example_landscape/terrain.JPG" alt="my alt text" width=330/>
     &nbsp;&nbsp;&nbsp;
@@ -79,7 +81,7 @@ Blender's default settings are set to optimize viewport rendering performance an
     Terrain object before (left) and after the material assignment
 </p><br/>
 
-### 1. Modeling the terrain
+
 #### 1.1. Importing the terrain surface
 In this example, we use BlenderGIS import function to import a terrain model with a geotiff format (.tif) and NAD1983 projection.
 
@@ -110,12 +112,11 @@ __`GUI`__
 
 
 -----------
+### 2. Modeling water surface
 <p align="center"><br/>
     <img src="images/example_landscape/render_water.JPG" alt="my alt text" width=700/>
     Low sample Viewport rendering of the water surface
 </p><br/>
-
-### 2. Modeling water surface
 #### 2.1. Importing the water raster
 * Repeat the raster import procedure described in 1.1 to import the water surface using *water.tif*.
 * Select the *Water* object.
