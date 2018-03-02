@@ -1,4 +1,4 @@
-|![Blender Viewport](images/example_viewshed/example_1_intro.JPG) <br> Viewport render of the viewshed |
+|![Blender Viewport](images/example_viewshed/example_1_intro.jpg) <br> Viewport render of the viewshed |
 |:---:|
 ## Processing, shading and rendering geospatial data
 
