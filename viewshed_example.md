@@ -4,11 +4,13 @@
 
 In this example we will learn how to setup blender GIS addon and georeference the scene. We will also review the procedure for importing, processing and shading vector and raster data. We will proceed with the instructions using a simple viewshed assignment. Assignment goal is to visualize and compare viewshed simulations computed for 4 different locations across a site. The general workflow is as following.
 
-#### I) Preparing the scene and lighting
-#### II) Georeferencing the scene
-#### III) Importing and processing the digital surface raster
-#### IV) Importing and processing the viewpoint shapefile
-#### V) Draping the viewshed map and orthophoto on the surface model
+
+[I. Setting up the scene](#i-setting-up-the-scene)<br>
+[II. Georeferencing the blender Scene](#ii-georeferencing-the-blender-scene)<br>
+[III. Importing digital surface model](#iii-importing-digital-surface-model)<br>
+[IV. Importing shapefile](#iv-importing-viewpoint-shapefile)<br>
+[V. Shading the scene](#v-shading-the-scene)<br>
+[VI. 3D modeling made easy: scripting procedure](#vi-modeling-made-easy)
 
 *Note:* Viewshed is a raster map showing a surface's visible areas from a given location.  
 
