@@ -10,14 +10,13 @@ Blender is an open-source 3D modeling, rendering and game engine software. You c
 [Learn more about Sketchfab]()<br>
 [A sample geospatial model in Sketchfab](https://sketchfab.com/models/298dfaf54e4447459275493e7b2adf96)<br>
 
-
 ## II. Basic components of the Blender interface
 
 Blender has numerous components and features that, thanks to it open-source capabilities, are growing every day. Covering all aspects of the software itself require several lessons. The purpose of this section is to provide a brief introduction to Blender's graphical user interface and some of its features that are essential for working with geospatial data, and will be used throughout this tutorial. We will specifically introduce the following components: __Areas, Editors, Tabs, Headers, Panels__
 
 * Browse the *workshop materials* folder, locate and open *interface_introduction.blend*
 
-![Blender Viewport](img/Blender_interface.JPG)
+![Blender Viewport](images/blender_intro/Blender_interface.JPG)
 
 Blender's application window can be flexibly arranged and divided up into a number of __Areas__. An area contains the workspace for a particular type of editor, like a *3D View Editor*, or an *Outliner*.  In figure above you can see the application window is divided into five areas, each assigned to an editor.  
 
@@ -29,7 +28,7 @@ Another common feature is the __Header__, that contain menus and commonly used t
 
 Finally, the smallest organizational unit in the user interface is a __Panel__. You can usually collapse panels to hide their contents. They are used in the Properties Editor, but also for example in the Tool Shelf and the Properties region. In the image below on the right you can see three panels one of them is expanded and the rest are collapsed.
 
-![Blender Viewport](img/interface_parts.JPG) <p> __Above:__ Editor type selector (left), A Toolbar with tabs (middle), Toolbar Panels (right)
+![Blender Viewport](images/blender_intro/interface_parts.JPG) <p> __Above:__ Editor type selector (left), A Toolbar with tabs (middle), Toolbar Panels (right)
 __Below:__ A Header with tabs
 
 ### III. Editors
@@ -40,7 +39,7 @@ The __3D View__ is the visual interface with the 3D data and scene with numerous
 
 Now note the panel on the left side of the region which is called __Tool shelf__ and it has a variety of the tools for 3D editing. Newly installed addons also appear in this toolbar. Now notice the bottom __Header__. It includes menus for adding, editing objects as well as viewing and shading options.
 
-|![Blender Viewport](img/editors_3dview_header.png) 3D view header (retrieved from Blender manual)|
+|![Blender Viewport](images/blender_intro/editors_3dview_header.png) 3D view header (retrieved from Blender manual)|
 |:---:|
 
 Header's __View menu__ allows you to select a specific viewpoint such as top, left or different perspectives. Each of these commands have a keyboard shortcut ,for example you can press `numpad 3` (if you have a full keyboard) to switch to top view.
@@ -60,12 +59,12 @@ ___________________
 ### Outliner
 As its name suggests, outliner lists and organizes the scene objects. From there you can set the hierarchy, visibility of the 3D objects or lock them if you need. You can also select and activate objects by clicking on their name in the list. Figure below shows **Outliner editor** that list three objects (Camera, Cube and Lamp) and the Lamp object is selected.
 
-<img src="img/outliner.JPG" height="300"> <br>
+<img src="images/blender_intro/outliner.JPG" height="300"> <br>
 ___________________
 ### Python console
 The Python console is a useful editor for testing and executing short commands, which then can be integrated in larger workflows. The Blender modeling and gaming modules are already loaded in python console so you can you can test your code snippets without extra effort of calling the modules.
 
-![Blender Viewport](img/python_console.png) <br> Python console (retrieved from Blender manual)|
+![Blender Viewport](images/blender_intro/python_console.png) <br> Python console (retrieved from Blender manual)|
 |:---:|
 
 __`Example 1.`__ Simple object operation using python console.
@@ -99,7 +98,7 @@ ___________________
 Text editor allows you to edit your python script and run it inside Blender.
 By pressing the __+__ icon you can start a new file and click on __Run Script__ to execute your code. You need to call modeling and gaming modules in text editor.
 
-![Blender Viewport](img/text_editor.png) <br> Text Editor|
+![Blender Viewport](images/blender_intro/text_editor.png) <br> Text Editor|
 |:---:|
 
  __`Example 2.`__  Batch processing simple object operations using text editor
@@ -117,7 +116,7 @@ for x in range(20):
         bpy.ops.mesh.primitive_cube_add(radius = .1 + (x*y*.0005), location=(x, y, (x*y*.02)))
 ```
 
-![Blender Viewport](img/cubes.JPG) <br> Cube matrix|![Blender Viewport](img/monkey.JPG) <br> Monkey and plane
+![Blender Viewport](images/blender_intro/cubes.JPG) <br> Cube matrix|![Blender Viewport](images/blender_intro/monkey.JPG) <br> Monkey and plane
 |:---:|:---:|
 
 * Delete all cube objects, add a *Monkey* object, and add a *Plane* object
@@ -145,7 +144,7 @@ ___________________
 __Properties editor__ allows you to modify the properties of the scene, rendering setting, transforming objects or changing their material or texture properties. The components that we will work with in the following examples are *Object, Material and Texture properties*.
 
 
-|![Blender Viewport](img/properties.jpg) Properties panel|
+|![Blender Viewport](images/blender_intro/properties.jpg) Properties panel|
 |:---:|
 
 Note: Properties editor's interface is dynamically changing according to the selected object. For example, if you select the light, the little sun icon will appear to set the light properties and similarly you should select camera to be able to see the camera tab and modify the properties.
@@ -179,13 +178,13 @@ __`Example 4.`__ Assigning simple Shaders and Textures
   * Click on the __Diffuse BSDF__ field in front of the surface parameter and select *Glass BSDF*
   * Now try  *Emission BSDF* and *Glossy BSDF* shaders while the viewport shader is on *Rendered* mode to see the effect on rendering. Your material preview and scene rendering should look like the figure shown below
 
-![Blender Viewport](img/Materials_1.jpg) __Left to right:__ Diffuse BSDF , Glass BSDF, Glossy BSDF, Emission
+![Blender Viewport](images/blender_intro/Materials_1.jpg) __Left to right:__ Diffuse BSDF , Glass BSDF, Glossy BSDF, Emission
 
 * Textures
   * While the shader is still on “Glossy BSDF”, click on the radio button in front of the “Color” parameter. A widget with several columns will appear. From the texture column, select “Voronoi” to see how texture impact the rendering.
   * Now try “Gradient” texture. Your material preview and scene rendering should look like the left two columns in the figure below.
 
-![Blender Viewport](img/Materials_2.jpg)
+![Blender Viewport](images/blender_intro/Materials_2.jpg)
 __Left to right__: Gradient texture, Voronoi texture, Glossy BSDF, Mix Shader
 
 
@@ -210,7 +209,7 @@ We will now add two other shaders, a diffuse shader, and a mix shader.
 * Your material should look like the right column of the above figure
 [learn more about nodes](https://docs.blender.org/manual/de/dev/render/cycles/nodes/index.html)
 
-![Blender Viewport](img/Node_editor.PNG)|![Blender Viewport](img/anim_mixed.gif) Node design with mix shader|
+![Blender Viewport](images/blender_intro/Node_editor.PNG)|![Blender Viewport](images/blender_intro/anim_mixed.gif) Node design with mix shader|
 |:---:|:---:|
 
 Other Complementary resources for learning blender interface
@@ -218,5 +217,3 @@ Other Complementary resources for learning blender interface
 [Blender manual](https://docs.blender.org/manual/en/dev/interface/index.html)
 [CG cookie](https://www.google.com/search?q=introduction+to+blender+interface&oq=introduction+to+blender+interface&aqs=chrome..69i57.5976j0j1&sourceid=chrome&ie=UTF)
 [learn more about editors](https://docs.blender.org/manual/en/dev/editors/)
-----------
-![Blender Viewport](img/example_1_intro.jpg)
