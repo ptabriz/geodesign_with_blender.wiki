@@ -1,5 +1,5 @@
-|![Blender Viewport](images/example_viewshed/example_1_intro.jpg) <br> Viewport render of the viewshed |
-|:---:|
+|![Blender Viewport](images/example_viewshed/example_1_intro.jpg) <br>
+
 ## Processing, shading and rendering geospatial data
 
 In this example we will learn how to setup blender GIS addon and georeference the scene. We will also review the procedure for importing, processing and shading vector and raster data. We will proceed with the instructions using a simple viewshed assignment. Assignment goal is to visualize and compare viewshed simulations computed for 4 different locations across a site. The general workflow is as following.
