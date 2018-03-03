@@ -5,7 +5,7 @@
 Contents:
 =================
 
-* [I. Intro to coupling with Modal Timer](#i-intro-to-coupling-with-Modal -timer)<br>
+* [I. Intro to coupling with Modal Timer](#i-intro-to-coupling-with-Modal-timer)<br>
 * [II. Coupling with GIS data](#ii-coupling-with-GIS-data)<br>
 
 Required software and materials
