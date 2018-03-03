@@ -1,6 +1,19 @@
 ![](images/realtime/anim_viewshed.gif)
 
-### Real-time 3D modeling and coupling with GIS data
+# Real-time 3D modeling and coupling with GIS data
+
+Contents:
+=================
+
+* [I. Intro to coupling with Modal Timer](#i-intro-to-coupling-with-Modal -timer)<br>
+* [II. Coupling with GIS data](#ii-coupling-with-GIS-data)<br>
+
+Required software and materials
+=================
+* Download and install latest version of Blender from [here](https://www.blender.org/download/).
+* Download and install Blender GIS addon from [here](https://github.com/domlysz/BlenderGIS). Installation guide available [here](https://github.com/domlysz/BlenderGIS/wiki/Install-and-usage).
+* Download and install Blender4Web Add-on from [here](https://www.blend4web.com/en/downloads/). Make sure to download only the addon.
+* Download and unpack *realtime_tutorial_data.zip* from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/realtime/realtime_tutorial_data.zip)
 
 #### I. Intro to coupling with Modal Timer
 
@@ -20,7 +33,7 @@ Lets take a peek at the module's components and functionality in the following e
 
 `‣ Procedure `
 
-* Open the file *Modal.blend*
+* Open the file *.realtime_tutorial/Modal.blend*
 * Run the script that is loaded in the text editor
 * Select the Monkey object and move it around. You will see that as you are moving the object, three operations are running simultaneously: 1) the RGB values change, 2) a text object changes to show the updated RGB values, 3) and the timer text object changes to show the elapsed time in seconds.
 * Cancel the modal mode using "Esc" key.
@@ -114,9 +127,9 @@ if __name__ == "__main__":
 
 
 In this example we are using modal timer to monitor a system directory,
-In the *workshop_materials* folder you can see two folders named "Watch" and "scratch". The scratch folder contains 45 shape files and 45 images. The shapefiles represent viewpoints across a path, and textures represent viewsheds simulated from those locations. Viewsheds are combined with landcover to show the landuse composition of visible surface. Through a python script we setup modal timer to constantly look for files to import and process. To emulate the geospatial simulation we setup a second modal timer that copies the geospatial data from the Scratch folder to  Watch folder (look at above scheme). The python script is consisted of the following python classes.
+In the *realtime_tutotrial_data* folder you can see two folders named "Watch" and "scratch". The scratch folder contains 45 shape files and 45 images. The shapefiles represent viewpoints across a path, and textures represent viewsheds simulated from those locations. Viewsheds are combined with landcover to show the landuse composition of visible surface. Through a python script we setup modal timer to constantly look for files to import and process. To emulate the geospatial simulation we setup a second modal timer that copies the geospatial data from the Scratch folder to  Watch folder (look at above scheme). The python script is consisted of the following python classes.
 
-* Locate and run *coupling_example.blend* in *workshop_materials*
+* Locate and run *coupling_example.blend* in *realtime_tutorial_data*
 
 __1. adapt__ class processes the incoming files and scene objects. Specifically it performs the following operations.
   * Imports the viewshed map

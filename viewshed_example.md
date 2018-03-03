@@ -6,6 +6,15 @@ In this example we will learn how to setup blender GIS addon and georeference th
 
 *Note:* Viewshed is a raster map showing a surface's visible areas from a given location.  
 
+There are two ways to complete the example; Scripting method (using blender's Python editor) and GUI (graphical user interface) method. For each step, the GUI procedure is listed as bullet points. Below that you can find the code snippet if you would like to follow the Scripting procedure. To execute the code snippet open a new text file in __Text Editor__ and for each step directly copy-paste the code snippet into the editor and click on __Run Script__ to execute the code.
+
+|Method| Duration      |  difficulty  |
+|------| ------------- | -----:|
+|GUI   |1-2 hours      | Complex  |
+|Python editor    | 10-15 minutes  |Easy|
+
+*Note* For better learning complete the example with both methods but do not mix and match. Try to follow one method from the beginning to the end.
+
 Contents:
 =================
 
@@ -16,15 +25,11 @@ Contents:
 [V. Shading the scene](#v-shading-the-scene)<br>
 [VI. 3D modeling made easy: scripting procedure](#vi-modeling-made-easy)
 
-
-There are two ways to complete the example; Scripting method (using blender's Python editor) and GUI (graphical user interface) method. For each step, the GUI procedure is listed as bullet points. Below that you can find the code snippet if you would like to follow the Scripting procedure. To execute the code snippet open a new text file in __Text Editor__ and for each step directly copy-paste the code snippet into the editor and click on __Run Script__ to execute the code.
-
-|Method| Duration      |  difficulty  |
-|------| ------------- | -----:|
-|GUI   |1-2 hours      | Complex  |
-|Python editor    | 10-15 minutes  |Easy|
-
-*Note* For better learning complete the example with both methods but do not mix and match. Try to follow one method from the beginning to the end.
+Required software and materials
+=================
+* Download and install latest version of Blender from [here](https://www.blender.org/download/).
+* Download and install Blender GIS addon from [here](https://github.com/domlysz/BlenderGIS). Installation guide available [here](https://github.com/domlysz/BlenderGIS/wiki/Install-and-usage).
+* Download and unpack *viewshed_tutorial_data.zip* from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/viewshed/viewshed_tutorial_data.zip)
 
 ### I. Setting up the scene
 
