@@ -11,7 +11,7 @@ Contents:
      * [Georeferencing setup](#a-georeferencing-setup)<br>
      * [Adjusting viewport display parameters](#b-adjusting-viewport-display-parameters)<br>
 * [II. Modeling the terrain](#ii-modeling-the-terrain)<br>
-     * [Importing the terrain surface](#a-modeling-the-terrain-surface)<br>
+     * [Importing the terrain surface](#a-importing-the-terrain-surface)<br>
      * [Shading the terrain object](#b-shading-the-terrain-object)<br>
 * [III. Modeling the water features](#iii-modeling-the-water-features)<br>
      * [Importing the water raster](#a-importing-the-water-raster)<br>
@@ -135,7 +135,7 @@ __`GUI`__
 
 
 -----------
-## II. Modeling the water features
+## III. Modeling the water features
 <p align="center"><br/>
     <img src="images/example_landscape/render_water.JPG" alt="my alt text" width=700/>
     Low sample Viewport rendering of the water surface
