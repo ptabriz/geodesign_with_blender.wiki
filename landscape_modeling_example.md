@@ -6,11 +6,11 @@
 
 ###  Contents:
 
-[I. Setting up and Georeferencing the blender Scene](#i-setting-up-the-scene)<br>
-     [Setting up and Georeferencing the blender Scene](#a-setting-up-coordinate-system)<br>
-[II. Modeling the terrain](#ii-modeling-the-terrain)<br>
-[III. Modeling the water](#iii-modeling-the-water)<br>
-[IV. Modeling the vegetation patches](#iv-modeling-the-vegetation)<br>
+* [I. Setting up and Georeferencing the blender Scene](#i-setting-up-the-scene)<br>
+     * [Setting up and Georeferencing the blender Scene](#a-setting-up-coordinate-system)<br>
+* [II. Modeling the terrain](#ii-modeling-the-terrain)<br>
+* [III. Modeling the water](#iii-modeling-the-water)<br>
+* [IV. Modeling the vegetation patches](#iv-modeling-the-vegetation)<br>
 
 ###  Required software and materials
 * Download and install latest version of Blender from [here](https://www.blender.org/download/).
