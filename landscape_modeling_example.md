@@ -7,7 +7,7 @@
 ###  Contents:
 
 [I. Setting up and Georeferencing the blender Scene](#i-setting-up-the-scene)<br>
-[Setting up and Georeferencing the blender Scene](#a-setting-up coordinate-system)<br>
+     [Setting up and Georeferencing the blender Scene](#a-setting-up-coordinate-system)<br>
 [II. Modeling the terrain](#ii-modeling-the-terrain)<br>
 [III. Modeling the water](#iii-modeling-the-water)<br>
 [IV. Modeling the vegetation patches](#iv-modeling-the-vegetation)<br>
