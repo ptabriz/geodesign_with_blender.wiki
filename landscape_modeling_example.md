@@ -26,7 +26,7 @@ Required software and materials
 =================
 * Download and install latest version of Blender from [here](https://www.blender.org/download/).
 * Download and install Blender GIS addon from [here](https://github.com/domlysz/BlenderGIS). Installation guide available [here](https://github.com/domlysz/BlenderGIS/wiki/Install-and-usage).
-* Download and unpack sample_data folder from [here](\landscapae\sample_data )
+* Download and unpack sample_data folder from [here](https://github.com/ptabriz/geodesign_with_blender/tree/master/landscape/sample_data)
 
 ## I. Setting up the blender Scene
 __GUI__
