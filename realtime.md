@@ -12,7 +12,6 @@ Required software and materials
 =================
 * Download and install latest version of Blender from [here](https://www.blender.org/download/).
 * Download and install Blender GIS addon from [here](https://github.com/domlysz/BlenderGIS). Installation guide available [here](https://github.com/domlysz/BlenderGIS/wiki/Install-and-usage).
-* Download and install Blender4Web Add-on from [here](https://www.blend4web.com/en/downloads/). Make sure to download only the addon.
 * Download and unpack *realtime_tutorial_data.zip* from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/realtime/realtime_tutorial_data.zip)
 
 #### I. Intro to coupling with Modal Timer
