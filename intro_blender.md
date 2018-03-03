@@ -1,8 +1,17 @@
-### Introduction to Blender interface and 3D modeling basics
 
+# Introduction to Blender interface and 3D modeling basics
+
+Contents
+=================
 [I. Intro](#i-what-is-blender-and-why-using-Blender?)<br>
 [II. Basic components of blender interface](#ii-basic-components-of-the-blender-interface)<br>
 [III. Editors](#iii-editors)<br>
+
+Required software and materials
+=================
+* Download and install latest version of Blender from [here](https://www.blender.org/download/).
+* Download and install Blender GIS addon from [here](https://github.com/domlysz/BlenderGIS). Installation guide available [here](https://github.com/domlysz/BlenderGIS/wiki/Install-and-usage).
+* Download and unpack sample_data folder from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/intro/interface_introduction.blend)
 
 ## I. What is Blender and why using Blender?
 Blender is an open-source 3D modeling, rendering and game engine software. You can create photorealistic scenes and life-like animations with it. The feature that makes Blender highly suitable for geospatial visualization is its capability to import various georeferenced data thanks to [BlenderGIS addon](https://github.com/domlysz/BlenderGIS). Almost every operation done in the blender interface, can be scripted in the Python scripting environment, allowing you to automate or batch process your 3D modeling workflow. Moreover, using [Blend4Web](https://www.blend4web.com/en/) or [sketchfab](https://sketchfab.com/exporters/blender) addons, you would be able to publish your geospatial models online, so that everyone can interactively explore or download your work. <br>
