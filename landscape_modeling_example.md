@@ -5,7 +5,7 @@
 
 
 ###  Contents:
-===========
+=================
 
 * [I. Setting up the blender Scene](#i-setting-up-the-scene)<br>
      * [Adjusting scene parameters](#adjusting-scene-parameters)<br>
