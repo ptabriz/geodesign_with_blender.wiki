@@ -7,7 +7,7 @@
 Contents:
 =================
 
-* [I. Setting up the blender Scene](#i-setting-up-the-scene)<br>
+* [I. Setting up the blender Scene](#i-setting-up-the-blender-scene)<br>
      * [Georeferencing setup](#a-georeferencing-setup)<br>
      * [Adjusting viewport display parameters](#b-adjusting-viewport-display-parameters)<br>
 * [II. Modeling the terrain](#ii-modeling-the-terrain)<br>
