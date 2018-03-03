@@ -1,9 +1,13 @@
 ![Blender Viewport](images/example_viewshed/example_1_intro.jpg) <br>
 
-## Processing, shading and rendering geospatial data
+# Processing, shading and rendering geospatial data
 
 In this example we will learn how to setup blender GIS addon and georeference the scene. We will also review the procedure for importing, processing and shading vector and raster data. We will proceed with the instructions using a simple viewshed assignment. Assignment goal is to visualize and compare viewshed simulations computed for 4 different locations across a site. The general workflow is as following.
 
+*Note:* Viewshed is a raster map showing a surface's visible areas from a given location.  
+
+Contents:
+=================
 
 [I. Setting up the scene](#i-setting-up-the-scene)<br>
 [II. Georeferencing the blender Scene](#ii-georeferencing-the-blender-scene)<br>
@@ -12,7 +16,6 @@ In this example we will learn how to setup blender GIS addon and georeference th
 [V. Shading the scene](#v-shading-the-scene)<br>
 [VI. 3D modeling made easy: scripting procedure](#vi-modeling-made-easy)
 
-*Note:* Viewshed is a raster map showing a surface's visible areas from a given location.  
 
 There are two ways to complete the example; Scripting method (using blender's Python editor) and GUI (graphical user interface) method. For each step, the GUI procedure is listed as bullet points. Below that you can find the code snippet if you would like to follow the Scripting procedure. To execute the code snippet open a new text file in __Text Editor__ and for each step directly copy-paste the code snippet into the editor and click on __Run Script__ to execute the code.
 

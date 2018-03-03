@@ -3,6 +3,7 @@
     <img src="images/example_landscape/render_hero_2.jpg" alt="my alt text">
 </p><br/>
 
+# Landscape modeling with GIS data
 
 Contents:
 =================
