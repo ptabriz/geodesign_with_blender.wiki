@@ -168,7 +168,7 @@ For shading the water object, we use a more complex material that is composed of
 </p><br/>
 
 ----------------
-## VI. Modeling vegetation patches
+## IV. Modeling vegetation patches
 I this step, we distribute 3 types of species on the terrain, namely, American Linden, Weeping Willow, and Staghorn (shrubs). We use Xfrog tree models that are models are included in the *sample_data* folder as separate directories consisting of an object file (.obj), a material file (.mtl), and textures for barks and leaves. The distribution pattern (or the location of patches) of each specie is derived from GIS as a texture map (.png). Using these data we model vegetation in the following two steps.
 
 * Importing and shading a single model of each specie.
