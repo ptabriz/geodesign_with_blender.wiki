@@ -8,20 +8,19 @@ Contents:
 =================
 
 * [I. Setting up the blender Scene](#i-setting-up-the-scene)<br>
-     * [Adjusting scene parameters](#adjusting-scene-parameters)<br>
-     * [Georeferencing the blender scene](#georeferencing-the-blender-scene)<br>
-     * [Adjusting viewport display parameters](#adjusting-viewport-display-parameters)<br>
+     * [Georeferencing setup](#a-georeferencing-setup)<br>
+     * [Adjusting viewport display parameters](#b-adjusting-viewport-display-parameters)<br>
 * [II. Modeling the terrain](#ii-modeling-the-terrain)<br>
-     * [Importing the terrain surface](#modeling-the-terrain-surface)<br>
-     * [Shading the terrain object](#shading-the-terrain-object)<br>
-* [III. Modeling the water](#iii-modeling-the-water-surface)<br>
-     * [Importing the water raster](#importing-the-water-raster)<br>
-     * [Shading the water object](#shading-the-water-object)<br>
+     * [Importing the terrain surface](#a-modeling-the-terrain-surface)<br>
+     * [Shading the terrain object](#b-shading-the-terrain-object)<br>
+* [III. Modeling the water features](#iii-modeling-the-water-features)<br>
+     * [Importing the water raster](#a-importing-the-water-raster)<br>
+     * [Shading the water object](#b-shading-the-water-object)<br>
 * [IV. Modeling vegetation patches](#iv-modeling-vegetation-patches)<br>
-     * [Importing the vegetation models](#importing-the-vegetation-models)<br>
-     * [Shading the vegetation models](#shading-the-vegetation-models)<br>
-     * [Populating trees with particle systems](#populating-trees-with-particle-systems)<br>
-     * [Replicating particle settings](#replicating-particle-settings)<br>
+     * [Importing the vegetation models](#a-importing-the-vegetation-models)<br>
+     * [Shading the vegetation models](#b-shading-the-vegetation-models)<br>
+     * [Populating trees with particle systems](#c-populating-trees-with-particle-systems)<br>
+     * [Replicating particle settings](#d-replicating-particle-settings)<br>
 
 Required software and materials
 =================
@@ -29,7 +28,7 @@ Required software and materials
 * Download and install Blender GIS addon from [here](https://github.com/domlysz/BlenderGIS). Installation guide available [here](https://github.com/domlysz/BlenderGIS/wiki/Install-and-usage).
 * Download and unpack sample_data folder from [here](\landscapae\sample_data )
 
-### I. Setting up the scene
+## I. Setting up the blender Scene
 __GUI__
 * Run Blender and open the file "example_Landscape.blend".
 * Select the default ``Cube`` object in 3D viewport and delete it (right-click on the object > press delete > ok )
@@ -67,7 +66,7 @@ lamp.node_tree.nodes["Emission"].inputs[1].default_value = 6
 # Set render engine to cycles
 bpy.context.scene.render.engine = 'CYCLES'
 ```
-### a. Setting up coordinate system
+### a. Georeferencing setup
 __`GUI`__
 
  Note: Before proceeding with this step make sure that BlenderGIS addon is already setup and NAD83(HARN) has been defined in the setup preferences.
@@ -82,7 +81,7 @@ Georeferencing setup in Blender GIS (left) Georaster import parameters (right)
 
 Blender's default settings are set to optimize viewport rendering performance and thus transparency parameters are set to minimum. Thus, Before modeling the vegetation we adjust the Blender setting to ensure that the alpha maps are properly displayed on screen.
 
-### b. Optimizing viewport display parameters.
+### b. Adjusting viewport display parameters
 
 * In the ``Blender User Preferences`` (Alt + Ctrl + U)> ``System`` :
   * In ``General`` section > adjust ``DPI`` to increase/decrease icon size based on your preferences and monitor resolution.
@@ -96,7 +95,7 @@ Blender's default settings are set to optimize viewport rendering performance an
 * Click on ``Save User Settings`` on the bottom left corner of user preferences.
 
 -----------
-### II. Modeling the terrain
+## II. Modeling the terrain
 
 <p align="center"><br/>
     <img src="images/example_landscape/terrain.JPG" alt="my alt text" width=330/>
@@ -106,7 +105,7 @@ Blender's default settings are set to optimize viewport rendering performance an
 </p><br/>
 
 
-#### a. Importing the terrain surface
+### a. Importing the terrain surface
 In this example, we use BlenderGIS import function to import a terrain model with a geotiff format (.tif) and NAD1983 projection.
 
 __`GUI`__
@@ -117,7 +116,7 @@ __`GUI`__
 * Click on ``Import georaster`` on the top right header
 * If all the steps are followed correctly, you should be able to see the terrain in 3D view window
 
-#### b. Shading the terrain surface
+### b. Shading the terrain object
 
 * Change viewport display mode to ``Material``.
 * Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Grass*.
@@ -136,18 +135,18 @@ __`GUI`__
 
 
 -----------
-### III. Modeling the water surface
+## II. Modeling the water features
 <p align="center"><br/>
     <img src="images/example_landscape/render_water.JPG" alt="my alt text" width=700/>
     Low sample Viewport rendering of the water surface
 </p><br/>
 
-#### a. Importing the water raster
+### a. Importing the water raster
 * Repeat the raster import procedure described in 1.1 to import the water surface using *water.tif*.
 * Select the *Water* object.
 * Move the object 6 meters in minus Z direction to so that the object fits the depression.
 
-#### b. Shading the water surface
+### b. Shading the water object
 For shading the water object, we use a more complex material that is composed of several shaders to mimic the color, reflection, wave and ripple characteristics of the actual water surface. This time we use the Node editor to design the material.
 
 * Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Water*.
@@ -169,7 +168,7 @@ For shading the water object, we use a more complex material that is composed of
 </p><br/>
 
 ----------------
-### VI. Modeling the vegetation
+## VI. Modeling vegetation patches
 I this step, we distribute 3 types of species on the terrain, namely, American Linden, Weeping Willow, and Staghorn (shrubs). We use Xfrog tree models that are models are included in the *sample_data* folder as separate directories consisting of an object file (.obj), a material file (.mtl), and textures for barks and leaves. The distribution pattern (or the location of patches) of each specie is derived from GIS as a texture map (.png). Using these data we model vegetation in the following two steps.
 
 * Importing and shading a single model of each specie.
@@ -184,7 +183,7 @@ I this step, we distribute 3 types of species on the terrain, namely, American L
     Distribution textures (top) and corresponding species (bottom). From left to right American Linden, Weeping Willow, and Staghorn.  
 </p><br/>
 
-#### a. Importing and shading species
+### a. Importing the vegetation models
 * Open Blender and delete the default cube object.
 * Change the render engine to ``Cycles Render``.
 * From ``File`` > ``import`` > select ``Wavefront(.obj)`` > browse to *sample_data/EA19_American_Linden* folder and select *EA19m.obj* > press enter. The tree object should appear in the 3D view.
@@ -192,7 +191,7 @@ I this step, we distribute 3 types of species on the terrain, namely, American L
   * Right-click on the object to select and activate it.
   * Go to ``Properties`` editor > ``Object`` (the cube icon) > in the `` Transform`` panel ``Rotation`` section, set ``X`` parameter to *0* .
 
-#### b. Shading the trees
+### b. Shading the vegetation models
 Notice that the barks and trees have material but the leafs are shown as rectangular surfaces with a black silhouette. To show the leaves properly we create a *Mix Shader* composed of a *Transparent BSDF* and a *Diffuse BSDF*. In this way we assign the transparent Black areas in the leaf image as transparent and the actual leaf part of the image will make up the transparent. This technique is called *Alpha mapping* which is a computationally cheap way to create realistic trees without modeling the complex leaf geometry. This time we will create the material with ``Properties`` editor.
 
 <p align="center"><br/>
@@ -234,16 +233,16 @@ Notice that the barks and trees have material but the leafs are shown as rectang
 </p><br/>
 
 
-#### c. Planting vegetation with particle systems
+### c. Populating trees with particle systems
 In this step, we use ``Particle Systems Modifier`` to populate trees on the terrain. We use texture files that are exported from Grass GIS to delineate the location of different vegetation species class. First, we bring in the trees we created in the previous step to our landscape Blender file. To do so we ``append`` the trees to a separate layer.
-##### Appending the trees to the blender scene
+#### Appending the trees to the blender scene
 
 * Open *landscape_example.blend*
 * From 3D view bottom header ``Layer selector`` !["alt text"](/images/icons/button_2.jpg)> select the second slot located on the right side of the active layer. If you have a full keyboard, you can also toggle between layers using keyboard numbers.  
 * Go to ``File`` > ``Append`` > browse and find *EA_19.blend* > go to *Objects* folder and select EA19m. The tree should be now appended and visible in the scene and outliner.
 * Now go back to layer 1 (using bottom header or keyboard number 1) and select the terrain object.
 
-##### Creating a particle setting for one specie
+#### Creating a particle setting for one specie
 * Select *Wireframe* viewport shading mode.
 * Go to ``Properties editor`` > ``Modifiers tab`` > ``Add modifier`` > ``Particle_system``.
 * Type *Class1* in front of the ``Settings`` parameter to change the setting name.  
@@ -279,7 +278,7 @@ In this step, we use ``Particle Systems Modifier`` to populate trees on the terr
       Plan view of the Linden trees distributed based on the texture
     </p><br/>
 
-##### d. Copying existing particle settings.
+#### d. Replicating particle settings
 Instead of making new particle systems for each specie or texture, we can clone existing particle setting and replace the emission object and texture.
 * To make a copy of the particle system from the Linden tree for the Willows:
   * Select *terrain* object.
