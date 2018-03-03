@@ -5,12 +5,23 @@
 
 
 ###  Contents:
+===========
 
-* [I. Setting up and Georeferencing the blender Scene](#i-setting-up-the-scene)<br>
-     * [Setting up and Georeferencing the blender Scene](#a-setting-up-coordinate-system)<br>
+* [I. Setting up the blender Scene](#i-setting-up-the-scene)<br>
+     * [Adjusting scene parameters](#adjusting-scene-parameters)<br>
+     * [Georeferencing the blender scene](#georeferencing-the-blender-scene)<br>
+     * [Adjusting viewport display parameters](#adjusting-viewport-display-parameters)<br>
 * [II. Modeling the terrain](#ii-modeling-the-terrain)<br>
-* [III. Modeling the water](#iii-modeling-the-water)<br>
-* [IV. Modeling the vegetation patches](#iv-modeling-the-vegetation)<br>
+     * [Importing the terrain surface](#modeling-the-terrain-surface)<br>
+     * [Shading the terrain object](#shading-the-terrain-object)<br>
+* [III. Modeling the water](#iii-modeling-the-water-surface)<br>
+     * [Importing the water raster](#importing-the-water-raster)<br>
+     * [Shading the water object](#shading-the-water-object)<br>
+* [IV. Modeling vegetation patches](#iv-modeling-vegetation-patches)<br>
+     * [Importing the vegetation models](#importing-the-vegetation-models)<br>
+     * [Shading the vegetation models](#shading-the-vegetation-models)<br>
+     * [Populating trees with particle systems](#populating trees with particle systems)<br>
+     * [Replicating particle settings](#replicating-particle-settings)<br>
 
 ###  Required software and materials
 * Download and install latest version of Blender from [here](https://www.blender.org/download/).
