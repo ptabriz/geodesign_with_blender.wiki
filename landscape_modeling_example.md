@@ -20,7 +20,7 @@
 * [IV. Modeling vegetation patches](#iv-modeling-vegetation-patches)<br>
      * [Importing the vegetation models](#importing-the-vegetation-models)<br>
      * [Shading the vegetation models](#shading-the-vegetation-models)<br>
-     * [Populating trees with particle systems](#populating trees with particle systems)<br>
+     * [Populating trees with particle systems](#populating-trees-with-particle-systems)<br>
      * [Replicating particle settings](#replicating-particle-settings)<br>
 
 ###  Required software and materials
