@@ -4,7 +4,7 @@
 </p><br/>
 
 
-###  Contents:
+Contents:
 =================
 
 * [I. Setting up the blender Scene](#i-setting-up-the-scene)<br>
