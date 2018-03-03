@@ -10,7 +10,7 @@ Required software and materials
 * Download and install latest version of Blender from [here](https://www.blender.org/download/).
 * Download and install Blender GIS addon from [here](https://github.com/domlysz/BlenderGIS). Installation guide available [here](https://github.com/domlysz/BlenderGIS/wiki/Install-and-usage).
 * Download and install Blender4Web Add-on from [here](https://www.blend4web.com/en/downloads/). Make sure to download only the addon.
-* Download *3Dwebgis_tutorial_data.blend* from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/webgis/3Dwebgis_tutorial_data.blend)
+* Download *isosurface.blend* from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/webgis/3Dwebgis_tutorial_data.blend)
 
 
 [Blend4Web](https://www.blend4web.com/en/)
