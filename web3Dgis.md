@@ -20,7 +20,7 @@ Blend4Web is a powerful tool for easy publishing and sharing your data online, i
 [Low poly rendering](https://www.blend4web.com/en/demo/environment_animation/) <br>
 
 ___________________
-<img src="img/Isosurfaces.JPG">
+<img src="images/web3Dgis/Isosurfaces.JPG">
 
 
 __Example . Isosurfaces__
@@ -50,7 +50,7 @@ The sample data is borrowed from a project focused on visualizing spatio-tempora
   * run the script in the __text editor__ <br>
 
 
-  ![Blender Viewport](img/anim_isosurface.gif) <br> Blend4Web interface|
+  ![Blender Viewport](images/web3Dgis/anim_isosurface.gif) <br> Blend4Web interface|
   |:---:|
 
 ------------
