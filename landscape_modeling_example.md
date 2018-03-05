@@ -67,13 +67,13 @@ lamp.node_tree.nodes["Emission"].inputs[1].default_value = 6
 # Set render engine to cycles
 bpy.context.scene.render.engine = 'CYCLES'
 ```
-#### a. Georeferencing setup
+### a. Georeferencing setup
 
 * [Download](https://github.com/ptabriz/BlenderGIS) the BlenderGIS addon
-* Go to __file__ ‣   __user preferences__ ( `Alt + Ctrl + U` ) ‣  __Add-ons__ ‣  __Install from File__ (bottom of the window)
+* Go to ``file`` ‣   ``user preferences`` ( `Alt + Ctrl + U` ) ‣  ``Add-ons`` ‣  ``Install from File`` (bottom of the window)
 * Browse and select "BlenderGIS-master.zip" file
-* You should be able to see the addon __3Dview: BlenderGIS__ added to the list. If not, type "gis" in the search bar while making sure that in the __Categories__ panel __All__ is selected. In the search results you should be able to see __3Dview: BlenderGIS__. Select to load the addon.
-* From the bottom of the preferences window click __Save User Settings__ so the addon is saved and autmatically loaded each time you open blender
+* You should be able to see the addon ``3Dview: BlenderGIS`` added to the list. If not, type "gis" in the search bar while making sure that in the ``Categories`` panel ``All`` is selected. In the search results you should be able to see ``3Dview: BlenderGIS``. Select to load the addon.
+* From the bottom of the preferences window click ``Save User Settings`` so the addon is saved and autmatically loaded each time you open blender
 
 #### Adding a new predefined coordinate reference system (CRS)
 Before setting up the coordinate reference system of the Blender scene and configuring the scene projection, you should know the Coordinate Reference System (CRS) and the Spatial Reference Identifier (SRID) of your project. You can get the SRID from [http://epsg.io/](http://epsg.io/) or [spatial reference website ](http://spatialreference.org/) using your CRS. The example datasets in this exercise uses a NAD83(HARN)/North Carolina CRS (SSRID EPSG: 3358)   
