@@ -67,10 +67,29 @@ lamp.node_tree.nodes["Emission"].inputs[1].default_value = 6
 # Set render engine to cycles
 bpy.context.scene.render.engine = 'CYCLES'
 ```
+#### Setting up Blender GIS addon
+* [Download](https://github.com/ptabriz/BlenderGIS) the BlenderGIS addon
+* Go to __file__ ‣   __user preferences__ ( `Alt + Ctrl + U` ) ‣  __Add-ons__ ‣  __Install from File__ (bottom of the window)
+* Browse and select "BlenderGIS-master.zip" file
+* You should be able to see the addon __3Dview: BlenderGIS__ added to the list. If not, type "gis" in the search bar while making sure that in the __Categories__ panel __All__ is selected. In the search results you should be able to see __3Dview: BlenderGIS__. Select to load the addon.
+* From the bottom of the preferences window click __Save User Settings__ so the addon is saved and autmatically loaded each time you open blender
+
+#### Adding a new predefined coordinate reference system (CRS)
+Before setting up the coordinate reference system of the Blender scene and configuring the scene projection, you should know the Coordinate Reference System (CRS) and the Spatial Reference Identifier (SRID) of your project. You can get the SRID from [http://epsg.io/](http://epsg.io/) or [spatial reference website ](http://spatialreference.org/) using your CRS. The example datasets in this exercise uses a NAD83(HARN)/North Carolina CRS (SSRID EPSG: 3358)   
+
+* In BlenderGIS add-on panel (in preferences windows), select to expand the ``3D View`` > `` BlenderGIS``
+* In the preferences panel find ``Spatial Reference Systems`` and click on the ``+ Add`` button
+* In the add window put  "3358" for ``definition`` and "NAD83(HARN)/North Carolina" for ``Description``. Then select ``Save to addon preferences``
+* Select ``OK`` and close the User Preferences window
+
+|![Blender Viewport](images/install_addon.gif) Installing addon and setting up Coordinate System|
+|:---:|
+
+[Learn more](https://github.com/domlysz/BlenderGIS/wiki/Gereferencing-management) about Georefencing management in Blender
+
 ### a. Georeferencing setup
 __`GUI`__
 
- Note: Before proceeding with this step make sure that BlenderGIS addon is already setup and NAD83(HARN) has been defined in the setup preferences.
 * Find and click on GIS addon’s interface in 3D viewport’s left toolbar. In the “Geoscene” section , click on the gear shape icon and switch to NAD83(HARN), click ok.
 <figure><br/>
   <span style="display:block;text-align:center">
@@ -80,9 +99,10 @@ __`GUI`__
 </figure><br/>
 Georeferencing setup in Blender GIS (left) Georaster import parameters (right)
 
+### b. Adjusting viewport display parameters
+
 Blender's default settings are set to optimize viewport rendering performance and thus transparency parameters are set to minimum. Thus, Before modeling the vegetation we adjust the Blender setting to ensure that the alpha maps are properly displayed on screen.
 
-### b. Adjusting viewport display parameters
 
 * In the ``Blender User Preferences`` (Alt + Ctrl + U)> ``System`` :
   * In ``General`` section > adjust ``DPI`` to increase/decrease icon size based on your preferences and monitor resolution.
@@ -112,16 +132,17 @@ In this example, we use BlenderGIS import function to import a terrain model wit
 __`GUI`__
 * Go to ``file`` > ``import`` > ``Georeferenced Raster``
 * On the bottom left side of the window find  ``Mode`` and select ``As DEM``
-* Set ``subdivision`` to *Subsurf* and select *NAD83(HARN)* for georeferencing
-* Browse to the *Sample data* folder and select 'terrain.tif'
-* Click on ``Import georaster`` on the top right header
-* If all the steps are followed correctly, you should be able to see the terrain in 3D view window
+* Set ``subdivision`` to *Subsurf* and select *NAD83(HARN)* for georeferencing.
+* Browse to the *Sample data* folder and select 'terrain.tif'.
+* Click on ``Import georaster`` on the top right header.
+* If all the steps are followed correctly, you should be able to see the terrain in 3D view window.
 
 ### b. Shading the terrain object
+We create a simple Terrain material using a ``Diffuse BSDF`` shader with a grass ``image texture``.
 
 * Change viewport display mode to ``Material``.
 * Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Grass*.
-* To create the Mix Shader:
+* To create the diffuse Shader:
   *  In the ``Surface`` panel notice that the ``Diffuse BSDF`` shader is selected by defaults as the surface shader.
   *  Click on the radio button in front of the ``Color`` parameter to open a drop-down. From the second column, select *Image Texture*.
   *  Click on ``Open`` and navigate to the folder *sample_data/textures/* > Select *grass.jpg*.
@@ -134,32 +155,33 @@ __`GUI`__
 </p><br/>
 
 
-
 -----------
-## III. Modeling the water features
+## III. Modeling the water feature
 <p align="center"><br/>
     <img src="images/example_landscape/render_water.JPG" alt="my alt text" width=700/>
     Low sample Viewport rendering of the water surface
 </p><br/>
 
 ### a. Importing the water raster
+For modeling water feature, We import a geotiff raster of a shallow pond created in and exported from Grass GIS.
+
 * Repeat the raster import procedure described in 1.1 to import the water surface using *water.tif*.
 * Select the *Water* object.
 * Move the object 6 meters in minus Z direction to so that the object fits the depression.
 
 ### b. Shading the water object
-For shading the water object, we use a more complex material that is composed of several shaders to mimic the color, reflection, wave and ripple characteristics of the actual water surface. This time we use the Node editor to design the material.
+For shading the water object, we use a more complex material that is composed of several shaders to mimic the color, reflection, wave and ripple characteristics of the actual water surface. This time we use the ``Node editor`` to create the material.
 
 * Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Water*.
 * In the Node editor, bottom header use ``Add`` menu to add the following nodes:
    * ``Add`` > ``Shader`` > ``Transparent BSFD`` to create the surface transparency.
-   * ``Add`` > ``Shader`` > ``Glossy BSDF``to create the surface reflection. Select a very light blue for the color that represents the water color.  
-   * ``Add`` > ``Texture`` > ``Wave BSDF`` to create the waves.    
-   * ``Add`` > ``Texture`` > ``Noise BSDF`` to create the ripple. Set ``Scale`` to *100* and distortion to *4.50*    
-   * ``Add`` > ``Convertor`` > ``Math`` to exaggerate the wave effect.  Select *Multiply* with value of *3*.
-   * ``Add`` > ``Convertor`` > ``Math`` to exaggerate the ripple effect . Select *Multiply* with value of *12*.
-   * ``Add`` > ``Shader`` > ``Mix`` to combine the surface properties (glossiness and transparency). Set the ``Fac`` to *0.591*
-   * ``Add`` > ``Color`` > ``MixRGB``  to combine the displacement properties (wave and ripple). Set the ``Fac`` to *0.345*
+   * ``Add`` > ``Shader`` > ``Glossy BSDF`` to create the surface reflection. Set the ``Roughness`` to *0.05* Select a pale blue for the color to represent the water color.  
+   * ``Add`` > ``Texture`` > ``Wave BSDF`` to create the waves. Set ``Scale`` to *100* and ``distortion`` to *0*     
+   * ``Add`` > ``Texture`` > ``Noise BSDF`` to create the ripple. Set ``Scale`` to *300* and ``distortion`` to *4.50*    
+   * ``Add`` > ``Convertor`` > ``Math`` to exaggerate the wave effect.  Select *Multiply* with value of *5*.
+   * ``Add`` > ``Convertor`` > ``Math`` to exaggerate the ripple effect . Select *Multiply* with value of *2*.
+   * ``Add`` > ``Shader`` > ``Mix`` to combine the surface properties (glossiness and transparency). Set the ``Fac`` to *0.55*
+   * ``Add`` > ``Color`` > ``MixRGB``  to combine the displacement properties (wave and ripple). Set the ``Fac`` to *0.5*
 * Now arrange and link the editors to acquire a node network similar to that of the figure below.
 * Navigate the 3D viewport to a location close to the water and change the viewport shading mode to *Render* to see how the water is rendered (it should look similar to the figure below).
 * Save the file.
@@ -188,12 +210,12 @@ I this step, we distribute 3 types of species on the terrain, namely, American L
 * Open Blender and delete the default cube object.
 * Change the render engine to ``Cycles Render``.
 * From ``File`` > ``import`` > select ``Wavefront(.obj)`` > browse to *sample_data/EA19_American_Linden* folder and select *EA19m.obj* > press enter. The tree object should appear in the 3D view.
-* You can see that the tree object is 90 degrees rotated. To rotate it back into the vertical position
+* You can see that the tree object is 90 degrees rotated. To rotate it back into the vertical position:
   * Right-click on the object to select and activate it.
   * Go to ``Properties`` editor > ``Object`` (the cube icon) > in the `` Transform`` panel ``Rotation`` section, set ``X`` parameter to *0* .
 
 ### b. Shading the vegetation models
-Notice that the barks and trees have material but the leafs are shown as rectangular surfaces with a black silhouette. To show the leaves properly we create a *Mix Shader* composed of a *Transparent BSDF* and a *Diffuse BSDF*. In this way we assign the transparent Black areas in the leaf image as transparent and the actual leaf part of the image will make up the transparent. This technique is called *Alpha mapping* which is a computationally cheap way to create realistic trees without modeling the complex leaf geometry. This time we will create the material with ``Properties`` editor.
+Notice that while the leaves have material assigned to them but they are shown as rectangular surfaces with a black silhouette. To show the leaves properly we create a *Mix Shader* composed of a *Transparent BSDF* and a *Diffuse BSDF*. In this way we assign the transparent Black areas in the leaf image as transparent leaving the actual leaves as opaque. This technique is called *Alpha mapping* which is a computationally cheap way to create realistic trees without modeling the complex leaf geometry. The animation below shows how to create the material in ``Properties`` editor.
 
 <p align="center"><br/>
     <img src="images/example_landscape/tree_1.JPG" width=330/>
@@ -280,7 +302,7 @@ In this step, we use ``Particle Systems Modifier`` to populate trees on the terr
     </p><br/>
 
 #### d. Replicating particle settings
-Instead of making new particle systems for each specie or texture, we can clone existing particle setting and replace the emission object and texture.
+Instead of making new particle systems for each specie or texture, we can create a copy of an existing particle settings and just switch the emission object and texture.
 * To make a copy of the particle system from the Linden tree for the Willows:
   * Select *terrain* object.
   * Add a new particle system
