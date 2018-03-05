@@ -67,7 +67,8 @@ lamp.node_tree.nodes["Emission"].inputs[1].default_value = 6
 # Set render engine to cycles
 bpy.context.scene.render.engine = 'CYCLES'
 ```
-#### Setting up Blender GIS addon
+#### a. Georeferencing setup
+
 * [Download](https://github.com/ptabriz/BlenderGIS) the BlenderGIS addon
 * Go to __file__ ‣   __user preferences__ ( `Alt + Ctrl + U` ) ‣  __Add-ons__ ‣  __Install from File__ (bottom of the window)
 * Browse and select "BlenderGIS-master.zip" file
@@ -87,17 +88,6 @@ Before setting up the coordinate reference system of the Blender scene and confi
 
 [Learn more](https://github.com/domlysz/BlenderGIS/wiki/Gereferencing-management) about Georefencing management in Blender
 
-### a. Georeferencing setup
-__`GUI`__
-
-* Find and click on GIS addon’s interface in 3D viewport’s left toolbar. In the “Geoscene” section , click on the gear shape icon and switch to NAD83(HARN), click ok.
-<figure><br/>
-  <span style="display:block;text-align:center">
-  <img src="images/example_landscape/addon_toolbar_1.JPG" alt="my alt text" width=300/>
-  &nbsp;&nbsp;&nbsp;
-  <img src="images/example_landscape/import_geo_raster.JPG" alt="my alt text" width=255/>  
-</figure><br/>
-Georeferencing setup in Blender GIS (left) Georaster import parameters (right)
 
 ### b. Adjusting viewport display parameters
 
