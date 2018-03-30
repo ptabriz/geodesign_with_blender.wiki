@@ -60,23 +60,21 @@ In this step, we drape the satellite imagery as a __Texture Image__ map using a 
 
 <span style="color:red">``Note:``</span> Generated option created automatically-generated texture coordinates from the vertex positions of the mesh without deformation, keeping them sticking to the surface. [see Blender Manual for more info](https://docs.blender.org/manual/en/dev/render/cycles/nodes/types/input/texture_coordinate.html)
 
-  <p style="float: left; font-size: 10pt; text-align: center; width: 49%; margin-right:.5%; margin-bottom: 0.5em;"/>
-  <img src="images/shading/node_1.JPG"><br/>
-  Alpha mapping procedure
 
-  <p style="float: left; font-size: 10pt; text-align: center; width: 49%; margin-right:.5%; margin-bottom: 0.5em;"/>
-  <img src="images/shading/node_1.JPG"><br/>
-  Alpha mapping procedure
-<br/>
+<p align="center"><br/>
+    <img src="images/shading/node_1.JPG" width=62%/>
+    &nbsp;&nbsp;
+    <img src="images/shading/render_solid.JPG" width=36%/>
+    Terrain object before (left) and after the material assignment
+</p><br/>
 
-<p style="float: left; font-size: 10pt; text-align: center; width: 60%; margin-right:.5%; margin-bottom: 0.5em;"/>
-<img src="images/shading/node_2.JPG"><br/>
-Alpha mapping procedure
+<p align="center"><br/>
+    <img src="images/shading/node_2.JPG" width=59%/>
+    &nbsp;&nbsp;
+    <img src="images/shading/render_diffuse.JPG" width=38%/>
+    Terrain object before (left) and after the material assignment
+</p><br/>
 
-<p style="float: left; font-size: 10pt; text-align: center; width: 38%; margin-right:.5%; margin-bottom: 0.5em;"/>
-<img src="images/shading/render_diffuse.JPG"><br/>
-Alpha mapping procedure
-</p>
 <br/>
 
 __Text editor__
