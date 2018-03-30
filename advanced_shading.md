@@ -44,21 +44,22 @@ __GUI__
 In this step, we drape the satellite imagery as a __Texture Image__ map using a __Diffuse BSDF__ shader Node
 
 * Select the Earth_sphere object (using right_click)".
-* Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Water*.
-* As soon as a new material in created, a Diffuse Shader is added by default which will appear in the ``Node_editor`` (see figure below, left).
+* Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Globe*.
+* Upon material creation a Diffuse Shader is automatically added which can be seen in the ``Node_editor`` (see figure below, left).
 * To add the satellite image as a texture image:
-  *  In the ``Node editor``, bottom header click on ``Add`` menu and go
+  * In the ``Node editor``, bottom header click on ``Add`` menu and go
   to ``Texture`` > ``Image Texture``.
-  *  Click on the radio button in the ``Color`` parameter to open a drop-down. From the second column, select *Image Texture*.
-  *  Click on ``Open`` and navigate to the folder *sample_data* > Select *Albedo.jpg*.
+  * In the Texture node Click on the folder icon to browse a new image.
+  * Navigate to the folder *sample_data* > Select *Albedo.jpg*.
   * In the ``Image Texture`` third dropdown change ``Flat`` to ``Sphere``
   * Connect the ``Color`` output of the Image Texture node to ``Color`` output of the Diffuse node.
 * Since the globe does not have a flat surface, we need to adjust the texture dimensions so that it drapes to the globe surface. For that we use a ``Texture Coordinate`` node:
   * From the ``Node editor``, bottom header click on ``Add`` menu and go
   to ``Input`` > ``Texture Coordinate``.
-  * Connect the ``Generated`` output to the ``Vector`` input of the ``Image Texture`` node. You will see that the globe image is nicely draped onto the sphere surface  </br>
+  * Connect the *Generated* output to the *Vector* input of the ``Image Texture`` node. You will see that the globe image is nicely draped onto the sphere surface  </br>
+* Select ``Viewport Shading`` to ``Render`` to see the sphere object rendered.
 
-<span style="color:red">``Note:``</span> Generated option created automatically-generated texture coordinates from the vertex positions of the mesh without deformation, keeping them sticking to the surface. [see Blender Manual for more info](https://docs.blender.org/manual/en/dev/render/cycles/nodes/types/input/texture_coordinate.html)
+<span style="color:red">``Note:``</span> Generated option in texture coordinate node creates automatically-generated texture coordinates from the vertex positions of the mesh without deformation, keeping them sticking to the surface. [see Blender Manual for more info](https://docs.blender.org/manual/en/dev/render/cycles/nodes/types/input/texture_coordinate.html)
 
 
 <p align="center"><br/>
@@ -69,7 +70,7 @@ In this step, we drape the satellite imagery as a __Texture Image__ map using a 
 </p><br/>
 
 <p align="center"><br/>
-    <img src="images/shading/node_2.JPG" width=59%/>
+    <img src="images/shading/node_2.JPG" width=100%/>
     &nbsp;&nbsp;
     <img src="images/shading/render_diffuse.JPG" width=38%/>
     Terrain object before (left) and after the material assignment
@@ -116,8 +117,30 @@ links.new (coordNode.outputs["Generated"], satNode.inputs["Vector"])
 coordNode.location = (-200, 500)
 
 ```
-## II. Diffuse Node
-In this step, we use the elevation image as a __Bump__ map to represent the roughness of earth surface.
+## II. Generating the surface roughness (bump)
+In this step, we use the elevation image map to represent the roughness of earth surface. For doing that we create a ``Bump`` node and assign the elevation map as a *Height* parameter.
+
+* Change ``Viewport Shading`` mode back to ``Material``
+* To add the ``Bump`` Node:
+  * In the ``Node editor``, bottom header click on ``Add`` menu and go
+to ``Vector`` > ``Bump``.
+  * Connect *Normal* output of the Bump node to *Normal* input of the Diffuse node.
+* To add the elevation image as bump map:
+  * Add a new ``Image Texture`` node (described in step I).
+  * Click on the folder icon to browse a new image
+  * Navigate to the folder *sample_data* > Select *Bump.jpg*.
+  * Connect the *color* output of the ``Image texture`` node to the *height* input of the ``Bump`` node.  
+  * Set the *Strenght* parameter of the bump node to *1000*
+  * Connect the *Generated* output of the ``Texture Coordinate`` node to the *Vector* input of the ``Image Texture`` node.
+* Set  3D Viewport Shading to ``Render`` to explore the new surface.
+
+  <p align="center"><br/>
+      <img src="images/shading/node_3.JPG" width=100%/>
+      Terrain object before (left) and after the material assignment
+  </p><br/>
+
+  |![Blender Viewport](images/shading/render_bump.JPG) Changing the lamp elevation|
+  |:---:|
 
 In this step, we use ``alpha mapping`` to separate the oceans from the land and enhance its color.
 In this step, we use ``Emission shader`` to illuminate the earth using the night time satellite imagery.
