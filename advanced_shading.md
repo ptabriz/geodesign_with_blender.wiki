@@ -62,7 +62,7 @@ In this step, we drape the satellite imagery as a __Texture Image__ map using a 
 
 
 <p align="center"><br/>
-    <img src="images/shading/node_1.JPG" width=62%/>
+    <img src="images/shading/node_1.JPG" width=61%/>
     &nbsp;&nbsp;
     <img src="images/shading/render_solid.JPG" width=36%/>
     Terrain object before (left) and after the material assignment
