@@ -51,7 +51,7 @@ In this step, we drape the satellite imagery as a __Texture Image__ map using a 
   to ``Texture`` > ``Image Texture``.
   * In the Texture node Click on the folder icon to browse a new image.
   * Navigate to the folder *sample_data* > Select *Albedo.jpg*.
-  * In the ``Image Texture`` third dropdown change ``Flat`` to ``Sphere``
+  * In the ``Image Texture``, third dropdown option change ``Flat`` to ``Sphere``
   * Connect the ``Color`` output of the Image Texture node to ``Color`` output of the Diffuse node.
 * Since the globe does not have a flat surface, we need to adjust the texture dimensions so that it drapes to the globe surface. For that we use a ``Texture Coordinate`` node:
   * From the ``Node editor``, bottom header click on ``Add`` menu and go
@@ -62,20 +62,15 @@ In this step, we drape the satellite imagery as a __Texture Image__ map using a 
 <span style="color:red">``Note:``</span> Generated option in texture coordinate node creates automatically-generated texture coordinates from the vertex positions of the mesh without deformation, keeping them sticking to the surface. [see Blender Manual for more info](https://docs.blender.org/manual/en/dev/render/cycles/nodes/types/input/texture_coordinate.html)
 
 
-<p align="center"><br/>
-    <img src="images/shading/node_1.JPG" width=61%/>
-    &nbsp;&nbsp;
-    <img src="images/shading/render_solid.JPG" width=36%/>
-    Terrain object before (left) and after the material assignment
-</p><br/>
+|![Blender Viewport](images/shading/node_1.JPG) Changing the lamp elevation|![Blender Viewport](images/shading/render_solid.JPG) Changing the lamp elevation|
+|:---:|:---:|
 
-<p align="center"><br/>
-    <img src="images/shading/node_2.JPG" width=100%/>
-    &nbsp;&nbsp;
-    <img src="images/shading/render_diffuse.JPG" width=38%/>
-    Terrain object before (left) and after the material assignment
-</p><br/>
 
+|![Blender Viewport](images/shading/node_2.JPG) Changing the lamp elevation|
+|:---:|
+
+|![Blender Viewport](images/shading/render_diffuse.JPG) Changing the lamp elevation|
+|:---:|
 <br/>
 
 __Text editor__
@@ -129,18 +124,47 @@ to ``Vector`` > ``Bump``.
   * Add a new ``Image Texture`` node (described in step I).
   * Click on the folder icon to browse a new image
   * Navigate to the folder *sample_data* > Select *Bump.jpg*.
-  * Connect the *color* output of the ``Image texture`` node to the *height* input of the ``Bump`` node.  
-  * Set the *Strenght* parameter of the bump node to *1000*
-  * Connect the *Generated* output of the ``Texture Coordinate`` node to the *Vector* input of the ``Image Texture`` node.
+  * In the ``Image Texture``, third dropdown option change ``Flat`` to ``Sphere``
+* Connect the *color* output of the ``Image texture`` node to the *height* input of the ``Bump`` node.  
+* Set the *Strength* parameter of the bump node to *1000*
+* Connect the *Generated* output of the ``Texture Coordinate`` node to the *Vector* input of the ``Image Texture`` node.
 * Set  3D Viewport Shading to ``Render`` to explore the new surface.
 
-  <p align="center"><br/>
-      <img src="images/shading/node_3.JPG" width=100%/>
-      Terrain object before (left) and after the material assignment
-  </p><br/>
+|![Blender Viewport](images/shading/node_3.JPG) Changing the lamp elevation|
+|:---:|
 
-  |![Blender Viewport](images/shading/render_bump.JPG) Changing the lamp elevation|
-  |:---:|
+|![Blender Viewport](images/shading/render_bump.JPG) Changing the lamp elevation|
+|:---:|
+
+## III. Creating the stars
+In this step, we illuminate the earth using the night time satellite imagery. First, we use ``Emission`` node and ``Image Texture`` node to assign the night-time imagery. Then, we use ``Mix Shader`` node to combine the Emission and Diffuse (created in step I and II) nodes.
+
+* Change ``Viewport Shading`` mode back to ``Material``
+* To create the ``Emission`` node :
+  * In the ``Node editor``, bottom header click on ``Add`` menu and go
+to ``Shader`` > ``Emission``.
+  * In the node panel, set the *Strength* parameter to *10*
+* To add the elevation image as bump map:
+  * Add a new ``Image Texture`` node (described in step I).
+  * Click on the folder icon to browse a new image
+  * Navigate to the folder *sample_data* > Select *night_lights.png*.
+  * In the third dropdown option of the node, change ``Flat`` to ``Sphere``
+* To create the ``Mix Shader`` node:
+  * From the bottom header select ``Add`` menu and go
+  to ``Shader`` > ``Mix Shader``.
+
+* Connect the *Generated* output of the ``Texture Coordinate`` node to the *Vector* input of the new ``Image Texture`` node.
+* Connect the *Color* output of the ``Texture Coordinate`` node to the *Color* input of the new ``Emission`` node.
+* <span style="color:red">Disconnect</span> *Surface* input of the ``Material Output`` node and replace it with the *Shader* output of the ``Mix Shader`` node.
+* Connect the *BSDF* and *Emission* outputs of the Diffuse and Emission nodes to the upper and lower *Shader* inputs of the ``Mix Shader``, respectively.
+
+* In the Mix shader node panel, adjust the *Fac* (factor) parameter to adjust the mixture level. e.g., *0.500* means that both shaders are equally mixed.
+
+|![Blender Viewport](images/shading/node_4.JPG) Changing the lamp elevation|
+|:---:|
+
+|![Blender Viewport](images/shading/render_emission.JPG) Changing the lamp elevation|![Blender Viewport](images/shading/render_emission_2.JPG) Changing the lamp elevation|
+|:---:|:---:|
 
 In this step, we use ``alpha mapping`` to separate the oceans from the land and enhance its color.
 In this step, we use ``Emission shader`` to illuminate the earth using the night time satellite imagery.
