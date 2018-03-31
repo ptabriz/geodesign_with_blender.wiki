@@ -39,9 +39,9 @@ __GUI__
 |:---:|
 
 
-## I. Draping the image texture
+## I. Draping the sattelite imagery using Image texture node
 
-In this step, we drape the satellite imagery as a __Texture Image__ map using a __Diffuse BSDF__ shader Node
+In this step, we drape the satellite imagery as a ``Image Texture`` node connected to ``Diffuse BSDF`` shader Node. We will also learn how to use ``Texture Coordinate`` node to assign the equirectangular texture to the spherical surface of the earth object.
 
 * Select the Earth_sphere object (using right_click)".
 * Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Globe*.
@@ -112,7 +112,7 @@ links.new (coordNode.outputs["Generated"], satNode.inputs["Vector"])
 coordNode.location = (-200, 500)
 
 ```
-## II. Generating the surface roughness (bump)
+## II. Generating the earth surface roughness using Bump node
 In this step, we use the elevation image map to represent the roughness of earth surface. For doing that we create a ``Bump`` node and assign the elevation map as a *Height* parameter.
 
 * Change ``Viewport Shading`` mode back to ``Material``
@@ -136,7 +136,7 @@ to ``Vector`` > ``Bump``.
 |![Blender Viewport](images/shading/render_bump.JPG) Changing the lamp elevation|
 |:---:|
 
-## III. Creating the stars
+## III. Illuminating the earth in night using Emission shader
 In this step, we illuminate the earth using the night time satellite imagery. First, we use ``Emission`` node and ``Image Texture`` node to assign the night-time imagery. Then, we use ``Mix Shader`` node to combine the Emission and Diffuse (created in step I and II) nodes.
 
 * Change ``Viewport Shading`` mode back to ``Material``
@@ -166,7 +166,47 @@ to ``Shader`` > ``Emission``.
 |![Blender Viewport](images/shading/render_emission.JPG) Changing the lamp elevation|![Blender Viewport](images/shading/render_emission_2.JPG) Changing the lamp elevation|
 |:---:|:---:|
 
+## IV. Creating the day/night split using ``Color Ramp`` and ``Camera`` node
+
+In this step we use the ``Color ramp`` node to partly mask the earth surface to day and night portions. Then, we will link the position of the division line to the scene camera position using ``Camera data`` node so that the day/nigh division change dynamically as camera rotates around the earth. We will add extra control over the position and rotation of division line using a ``Mapping`` node. From previous step we learned how the Factor (*Fac*) parameter of Mix Shader node adjusts the contribution degree of each of the two shaders. The factor can also be controlled by a map such as a gradient map to control the mixture spatially.
+
+* Change ``Viewport Shading`` mode back to ``Material``
+
+To add the Color ramp Mode
+
+|![Blender Viewport](images/shading/node_5.JPG) Changing the lamp elevation|
+|:---:|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 In this step, we use ``alpha mapping`` to separate the oceans from the land and enhance its color.
-In this step, we use ``Emission shader`` to illuminate the earth using the night time satellite imagery.
-In this step, we use the ``Camera Node`` to represent the daytime/nightime of the earth surfaces
+
+
 In this final step, we shade the clouds using the volumetric shaders.  
