@@ -17,7 +17,6 @@ Contents:
 Required software and materials
 =================
 * Download and install latest version of Blender from [here](https://www.blender.org/download/).
- [here](https://github.com/domlysz/BlenderGIS/wiki/Install-and-usage).
 * Download and unpack sample_data folder from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/landscape/sample_data.zip)
 --------------------
 ## I. Introduction
