@@ -6,16 +6,13 @@
 Contents:
 =================
 
-* [I. Introduction and Materials](#i-setting-up-the-blender-scene)<br>
-* [II. Draping the satellite imagery](#ii-modeling-the-terrain)<br>
-* [III. Modeling the water features](#iii-modeling-the-water-features)<br>
-     * [Importing the water raster](#a-importing-the-water-raster)<br>
-     * [Shading the water object](#b-shading-the-water-object)<br>
-* [IV. Modeling vegetation patches](#iv-modeling-vegetation-patches)<br>
-     * [Importing the vegetation models](#a-importing-the-vegetation-models)<br>
-     * [Shading the vegetation models](#b-shading-the-vegetation-models)<br>
-     * [Populating trees with particle systems](#c-populating-trees-with-particle-systems)<br>
-     * [Replicating particle settings](#d-replicating-particle-settings)<br>
+[I. Introduction](#i-introduction-and-materials)<br>
+[II. Draping the satellite imagery](ii.-draping-the-satellite-imagery)<br>
+[III. Creating the earth surface roughness](#iii-creating-the-earth surface-roughness)<br>
+[IV. Illuminating the earth at night](#iv.-illuminating-the-earth-at-night)<br>
+[V. Creating the day/night division](#v-creating-the-day/night-division)<br>
+[VI. Creating the clouds](#vi-creating-the-clouds)<br>
+
 
 Required software and materials
 =================
@@ -23,7 +20,7 @@ Required software and materials
  [here](https://github.com/domlysz/BlenderGIS/wiki/Install-and-usage).
 * Download and unpack sample_data folder from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/landscape/sample_data.zip)
 --------------------
-## Introduction and Materials
+## I. Introduction
 In the tutorial, we model and render earth surface and clouds using advanced shading methods available in Blender Cycle Render Engine.
 The tutorial will proceed in six steps (figure above) each of which integrate new shaders and texture maps: 1) using daytime satellite imagery to represent the earth texture during the day; 2) using elevation map to represent surface roughness; 3) using satellite imagery to represent the nighttime texture; 4) splitting the earth surface to represent both night and day texture; 5) using the cloud imagery to represent the clouds.
 
@@ -71,15 +68,15 @@ In this step, we drape the satellite imagery as a ``Image Texture`` node connect
 <span style="color:red">``Note:``</span> Generated option in texture coordinate node creates automatically-generated texture coordinates from the vertex positions of the mesh without deformation, keeping them sticking to the surface. [see Blender Manual for more info](https://docs.blender.org/manual/en/dev/render/cycles/nodes/types/input/texture_coordinate.html)
 
 
-|![Blender Viewport](images/shading/node_2.JPG) Node editor after adding the new nodes (in red).|
+|![Blender Viewport](images/shading/node_2.JPG) Node editor after adding the new nodes (in red)|
 |:---:|
 
-|![Blender Viewport](images/shading/render_diffuse.JPG) Changing the lamp elevation|
+|![Blender Viewport](images/shading/render_diffuse.JPG) Viewport rendering of the sphere object|
 |:---:|
 <br/>
 
 ----------------
-## III. Generating the earth surface roughness using Bump node
+## III. Creating the earth surface roughness
 In this step, we use the elevation image map to represent the roughness of earth surface. For doing that we create a ``Bump`` node and assign the elevation map as a *Height* parameter using an ``Image texture Node``.
 
 * Change ``Viewport Shading`` mode back to ``Material``
@@ -102,14 +99,14 @@ to ``Vector`` > ``Bump``.
 
 * Set 3D Viewport Shading to ``Render`` to explore the new surface.
 
-|![Blender Viewport](images/shading/node_3.JPG) Changing the lamp elevation|
+|![Blender Viewport](images/shading/node_3.JPG)  Node editor after adding the new nodes (in red)|
 |:---:|
 
-|![Blender Viewport](images/shading/render_bump.JPG) Changing the lamp elevation|
+|![Blender Viewport](images/shading/render_bump.JPG)Viewport rendering of the sphere object|
 |:---:|
 
 ----------------
-## IV. Illuminating the earth in night using Emission shader
+## IV. Illuminating the earth at night
 In this step, we illuminate the earth using the night time satellite imagery. First, we use ``Emission`` node and ``Image Texture`` node to assign the night-time imagery. Then, we use ``Mix Shader`` node to combine the Emission and Diffuse (created in step II and III) nodes.
 
 * Change ``Viewport Shading`` mode back to ``Material``
@@ -134,20 +131,19 @@ In this step, we illuminate the earth using the night time satellite imagery. Fi
   * *BSDF* and *Emission* outputs of the Diffuse and Emission nodes -> upper and lower *Shader* inputs of the ``Mix Shader``, respectively.
 
 * Node parameters:
-  * In the Mix shader node panel, adjust the *Fac* (factor) parameter to adjust the mixture level. e.g., *0.500* means that both shaders are equally mixed.
+  * In the Mix shader node panel, adjust the *Fac* (factor) parameter to adjust the mixture level. e.g., *0.500* means that both shaders are equally mixed (figure below, left).
 
-|![Blender Viewport](images/shading/node_4.JPG) Changing the lamp elevation|
+|![Blender Viewport](images/shading/node_4.JPG) Node editor after adding the new nodes|
 |:---:|
 
-|![Blender Viewport](images/shading/render_emission.JPG) Changing the lamp elevation|![Blender Viewport](images/shading/render_emission_2.JPG) Changing the lamp elevation|
+|![Blender Viewport](images/shading/render_emission.JPG) Viewport rendering of the sphere object with fac level 0|![Blender Viewport](images/shading/render_emission_2.JPG) Viewport rendering of the sphere object with fac level 0.5|
 |:---:|:---:|
 
 ----------------
-## V. Creating the day/night split using ``Color Ramp`` and ``Camera`` node
+## V. Creating the day/night division
 
-|![Blender Viewport](images/shading/anim_earth.gif) Changing the lamp elevation|
+|![Blender Viewport](images/shading/anim_earth.gif) Camera view (left) and perspective view (right) of the sphere object. The day/night division line is locked to the camera rotation.|
 |:---:|
-
 
 In this step we use the ``Color Ramp`` node to partly mask the earth surface to day and night portions. Then, we will link the position of the division line to the scene camera position using ``Camera data`` node so that the day/nigh division change dynamically as camera rotates around the earth. We will add extra control over the position and rotation of division line using a ``Mapping`` node. From previous step we learned how the Factor (*Fac*) parameter of Mix Shader node adjusts the contribution degree of each of the two shaders. The factor can also be controlled by a map such as a gradient map to control the mixture spatially.
 
@@ -181,14 +177,14 @@ In this step we use the ``Color Ramp`` node to partly mask the earth surface to 
 |![Blender Viewport](images/shading/node_5.JPG) Changing the lamp elevation|
 |:---:|
 
-|![Blender Viewport](images/shading/render_camera.JPG) Changing the lamp elevation|
+|![Blender Viewport](images/shading/render_camera.JPG) Viewport rendering of the sphere object|
 |:---:|
 
 -------------------
-## VI. Creating the clouds split using volumetric shading
+## VI. Creating the clouds
 In this step, we assign ``Volume scatter`` node to a separate  sphere to render the clouds. The cloud sphere is slightly larger to represent the atmosphere around earth. Similar to the first step, we use ``Image Texture`` and ``Texture Coordinate`` nodes to drape the clouds image (NASA imagery) on to the cloud sphere.
 
-|![Blender Viewport](images/shading/outliner.JPG) Changing the lamp elevation|![Blender Viewport](images/shading/spheres.JPG) Changing the lamp elevation|
+|![Blender Viewport](images/shading/outliner.JPG) Outliner Editor showing the list of objects|![Blender Viewport](images/shading/spheres.JPG) 3D viewport in wireframe shading mode showing the earth sphere (highlighted in orange) inside the cloud sphere|
 |:---:|:---:|
 
 * Change ``Viewport Shading`` mode back to ``Material``
@@ -218,10 +214,10 @@ In this step, we assign ``Volume scatter`` node to a separate  sphere to render 
 * Set 3D Viewport Shading to ``Render`` to explore the new material.   
 
 
-|![Blender Viewport](images/shading/node_6.JPG) Changing the lamp elevation|
+|![Blender Viewport](images/shading/node_6.JPG) Node editor after adding the volumetric nodes|
 |:---:|
 
-|![Blender Viewport](images/shading/volumetric_render.png) Changing the lamp elevation|
+|![Blender Viewport](images/shading/volumetric_render.png) Rendering of the earth sphere object|
 |:---:|
 
 
