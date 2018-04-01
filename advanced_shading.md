@@ -19,14 +19,14 @@ Required software and materials
 * Download and install latest version of Blender from [here](https://www.blender.org/download/).
 * Download and unpack sample_data folder from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/landscape/sample_data.zip)
 --------------------
+|![Blender Viewport](images/shading/texture_maps.jpg) NASA satellite imagery used in this tutorial: daytime imager (above left), elevation (above right), nightime imagery (bottom left), and cloud imagery (bottom right)|
+|:---:|
+
 ## I. Introduction
 In the tutorial, we model and render earth surface and clouds using advanced shading methods available in Blender Cycle Render Engine.
 The tutorial will proceed in five steps each of which integrate new shaders and texture maps: 1) using daytime satellite imagery to represent the earth texture during the day; 2) using elevation map to represent surface roughness; 3) using satellite imagery to represent the nighttime texture; 4) splitting the earth surface to represent both night and day texture; 5) using the cloud imagery to represent the clouds.
 
-|![Blender Viewport](images/shading/texture_maps.jpg) NASA satellite imagery used in this tutorial: daytime imager (above left), elevation (above right), nightime imagery (bottom left), and cloud imagery (bottom right)|
-|:---:|
-
-We will implement all steps using the Blender's Node Editor where shaders and textures are represented as interconnecting nodes. Each step includes workflows for adding new nodes (figure below, left), linking the nodes (figure below, middle), and adjusting the parameters of each node (figure below, right). All, texture maps are retrieved from NASA satellite imagery.
+We will implement all steps using the Blender's Node Editor where shaders and textures are represented as interconnecting nodes. Each step includes workflows for adding new nodes (figure below, left), linking the nodes (figure below, middle), and adjusting the parameters of each node (figure below, right). All, texture maps are retrieved from NASA satellite imagery (figure above).
 
 |![Blender Viewport](images/shading/adding_node.gif) adding a new node|![Blender Viewport](images/shading/linking_node.gif) linking two nodes|![Blender Viewport](images/shading/changing_param.gif) changing node parameters|
 |:---:|:---:|:---:|
