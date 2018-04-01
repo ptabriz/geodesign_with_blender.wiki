@@ -7,9 +7,9 @@ Contents:
 =================
 
 [I. Introduction](#i-introduction-and-materials)<br>
-[II. Draping the satellite imagery](ii.-draping-the-satellite-imagery)<br>
+[II. Draping the satellite imagery](ii-draping-the-satellite-imagery)<br>
 [III. Creating the earth surface roughness](#iii-creating-the-earth surface-roughness)<br>
-[IV. Illuminating the earth at night](#iv.-illuminating-the-earth-at-night)<br>
+[IV. Illuminating the earth at night](#iv-illuminating-the-earth-at-night)<br>
 [V. Creating the day/night division](#v-creating-the-day/night-division)<br>
 [VI. Creating the clouds](#vi-creating-the-clouds)<br>
 
@@ -217,31 +217,5 @@ In this step, we assign ``Volume scatter`` node to a separate  sphere to render 
 |![Blender Viewport](images/shading/node_6.JPG) Node editor after adding the volumetric nodes|
 |:---:|
 
-|![Blender Viewport](images/shading/volumetric_render.png) Rendering of the earth sphere object|
+|![Blender Viewport](images/shading/volumetric_render.png) <br> Rendering of the earth sphere object|
 |:---:|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-In this final step, we shade the clouds using the volumetric shaders.  
