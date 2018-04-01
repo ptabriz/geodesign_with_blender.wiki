@@ -6,11 +6,11 @@
 Contents:
 =================
 
-[I. Introduction](#i-introduction-and-materials)<br>
+[I. Introduction](#i-introduction)<br>
 [II. Draping the satellite imagery](#ii-draping-the-satellite-imagery) <br>
 [III. Creating the earth surface roughness](#iii-creating-the-earth-surface-roughness)<br>
 [IV. Illuminating the earth at night](#iv-illuminating-the-earth-at-night) <br>
-[V. Creating the day/night division](#v-creating-the-day/night-division) <br>
+[V. Creating the day/night division](#v-creating-the-day-night-division) <br>
 [VI. Creating the clouds](#vi-creating-the-clouds) <br>
 
 
