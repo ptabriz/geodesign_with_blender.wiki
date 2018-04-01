@@ -173,7 +173,7 @@ In this step we use the ``Color Ramp`` node to partly mask the earth surface to 
 * In 3D view, hold down the scroll button and drag the mouse to rotate around the sphere. You can see the darkness line moves as camera orbits around the sphere.    
 * Set 3D Viewport Shading to ``Render`` to explore the new surface.
 
-|![Blender Viewport](images/shading/node_5.JPG) Changing the lamp elevation|
+|![Blender Viewport](images/shading/node_5.JPG) Node editor after adding the new nodes|
 |:---:|
 
 |![Blender Viewport](images/shading/render_camera.JPG) Viewport rendering of the sphere object|
