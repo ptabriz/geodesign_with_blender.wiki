@@ -1,6 +1,6 @@
 
 <p align="center"><br/>
-    <img src="images/shading/hero.jpg" alt="my alt text">
+    <img src="images/shading/hero_shading.png" alt="my alt text">
 </p><br/>
 
 Contents:
@@ -21,7 +21,7 @@ Required software and materials
 --------------------
 ## I. Introduction
 In the tutorial, we model and render earth surface and clouds using advanced shading methods available in Blender Cycle Render Engine.
-The tutorial will proceed in six steps (figure above) each of which integrate new shaders and texture maps: 1) using daytime satellite imagery to represent the earth texture during the day; 2) using elevation map to represent surface roughness; 3) using satellite imagery to represent the nighttime texture; 4) splitting the earth surface to represent both night and day texture; 5) using the cloud imagery to represent the clouds.
+The tutorial will proceed in five steps each of which integrate new shaders and texture maps: 1) using daytime satellite imagery to represent the earth texture during the day; 2) using elevation map to represent surface roughness; 3) using satellite imagery to represent the nighttime texture; 4) splitting the earth surface to represent both night and day texture; 5) using the cloud imagery to represent the clouds.
 
 |![Blender Viewport](images/shading/texture_maps.jpg) NASA satellite imagery used in this tutorial: daytime imager (above left), elevation (above right), nightime imagery (bottom left), and cloud imagery (bottom right)|
 |:---:|
