@@ -17,7 +17,7 @@ Contents:
 Required software and materials
 =================
 * Download and install latest version of Blender from [here](https://www.blender.org/download/).
-* Download and unpack sample_data folder from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/landscape/sample_data.zip)
+* Download and unpack sample_data folder from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/shading/sample_data.zip)
 --------------------
 |![Blender Viewport](images/shading/texture_maps.jpg) NASA satellite imagery used in this tutorial: daytime imager (above left), elevation (above right), nightime imagery (bottom left), and cloud imagery (bottom right)|
 |:---:|
