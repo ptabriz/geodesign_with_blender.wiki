@@ -126,7 +126,7 @@ In this step, we illuminate the earth using the night time satellite imagery. Fi
 
 * Node links:
   * *Generated* output of the ``Texture Coordinate`` node -> *Vector* input of the new ``Image Texture`` node.
-  * *Color* output of the ``Texture Coordinate`` -> *Color* input of the new ``Emission`` node.
+  * *Color* output of the ``Image Texture``-> *Color* input of the new ``Emission`` node.
   * <span style="color:red">Disconnect</span> *Surface* input of the ``Material Output`` node and replace it with the *Shader* output of the ``Mix Shader`` node.
   * *BSDF* and *Emission* outputs of the Diffuse and Emission nodes -> upper and lower *Shader* inputs of the ``Mix Shader``, respectively.
 
