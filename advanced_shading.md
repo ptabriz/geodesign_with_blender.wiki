@@ -36,6 +36,7 @@ We will implement all steps using the Blender's Node Editor where shaders and te
 
 * Run Blender and open the file "shading_earth.blend".
 * Set ``render engine`` to "Cycles". You can find it in the top header, the default is "Blender Render"
+* IMPORTANT: hide the “cloud” object, so the changes to the sphere object is visible. You can hide the object by deactivating the Eye(hide) and Camera(render) icon in outliner. 
 * Select the Earth_sphere object (using right_click).
 * Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Globe*.
 * Upon material creation a Diffuse Shader is automatically added which can be seen in the ``Node_editor`` (see figure below, left).
