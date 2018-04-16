@@ -60,7 +60,7 @@ In this step, we will import the mesh file.
     Wavefront import panel
 </p><br/>
 
-|<img src=images/UAS_modeling/import_obj_option.PNG alt="Drawing" style="width: 100%"/>  Wavefront import panel|<img src=images/UAS_modeling/imported_obj.PNG alt="Drawing" width="60%"/> <br>imported object|
+|<img src=images/UAS_modeling/import_obj_option.PNG alt="Drawing" style="width: 100%"/>  Wavefront import panel|<img src=images/UAS_modeling/imported_obj.PNG alt="Drawing" width="90%"/> <br>imported object|
 |:---:|:---:|
 
 ## II. Decimating the objects
