@@ -65,7 +65,7 @@ In Blender's top header you can get live information about the total number of f
 It is possible to decimate them without loosing the surface details. In IOn this step we will use Decimate modifier to decimate the imported mesh.
 
 * Select the imported object *(centennial_UAV)*.
-* Change the viewport shading mode to solid mode so you can better see the surface quality.
+* Change the viewport shading mode to *Wire* so you can better see the surface quality.
 * Go to ``Properties Editor`` > ``Modifiers`` tab > ``Add Modifier`` > from the dropdown select ``Decimate``(figure below, left). You will see the decimate panel show up in the properties editor. Notice that the current face count of the object is indicated as *1371299* (figure below, right).
 * Click on the ``Ratio`` slider and type in *0.5* (figure below, right). Wait for the process to finish, it may take several seconds depending on your system's computation power.
 <span style="color:red">``Note:``</span>  Do not drag the Ratio slider to avoid freezing and crashes. Use keyboard input instead.  
@@ -77,20 +77,25 @@ It is possible to decimate them without loosing the surface details. In IOn this
 |<img src=images/UAS_modeling/decimate_modifier.PNG alt="Drawing" style="width: 80%"/> <br>Decimate modifier accessed from the Properties Editor, Modifiers tab|<img src=images/UAS_modeling/decimate_modifier_panel.jpg alt="Drawing" width="100%"/> Decimate modifier panel|
 |:---:|:---:|
 
+|<img src=images/UAS_modeling/before_decimation_wire.PNG alt="Drawing" style="width: 100%"/> <br> Before decimation|<img src=images/UAS_modeling/after_decimation_wire.PNG alt="Drawing" width="100%"/> <br> After decimation to 0.5 face count|
+|:---:|:---:|
 
 ----------------------------
-## III. Global smoothing
+## III. Smoothing the mesh
 
-It is possible to use blender to smooth the entire mesh to enhance the mesh representation.
+In this step we use ``Smooth`` modifier to smooth the entire mesh and enhance the overall surface representation.
 
 * Select the *centennial_UAV* object.
 * Change the viewport shading mode to *Solid*.
-* Go to ``Properties Editor`` > ``Modifiers`` tab > ``Add Modifier`` > from the dropdown select ``Smooth``. You will see the decimate panel show up in the properties editor. Notice that the current face count of the object is indicated as *1371299*.
+* Go to ``Properties Editor`` > ``Modifiers`` tab > ``Add Modifier`` > from the dropdown select ``Smooth``. You will see the smooth panel show up in the properties editor. Notice that the current face count of the object is indicated as *1371299*.
 * Change ``Factor`` parameter to *0.5* and repeat to *3*.
 * See how the mesh is changing in the viewport.
 * Now change the viewport shading mode to *Material* to see how the smoothing has affected the texture placement.
 
-## II. Refining the mesh.
+|<img src=images/UAS_modeling/decimate_modifier.PNG alt="Drawing" style="width: 80%"/> <br>Decimate modifier accessed from the Properties Editor, Modifiers tab|<img src=images/UAS_modeling/decimate_modifier_panel.jpg alt="Drawing" width="100%"/> Decimate modifier panel|
+|:---:|:---:|
+
+## II. Sculpting the mesh
 Blender comes with comprehensive sculpting tools that can be used to make local mesh refinements such as flattening a surface, filling a whole, removing the dents, etc.
 Note: Sculpting tools are useful for treating existing faces, thus they cannot be used to fill large wholes or reconstruct big chunks of missing data.
 
