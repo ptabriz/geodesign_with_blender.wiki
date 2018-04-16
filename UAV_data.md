@@ -34,25 +34,34 @@ In the tutorial, we will get familiar with techniques for importing, processing 
 ----------------------
 ## I. Preparing the Blender scene
 
-* Run Blender and open the file "shading_earth.blend".
+* Run Blender and open the file "UAS.blend".
 * Set ``render engine`` to "Cycles". You can find it in the top header, the default is "Blender Render"
-* Select the Earth_sphere object (using right_click).
-* Go to ``Properties tab`` > ``Material`` > press `` + New`` button to create a new Material. Rename the Material to *Globe*.
-* Upon material creation a Diffuse Shader is automatically added which can be seen in the ``Node_editor`` (see figure below, left).
 
 ----------------
 ## I. Importing Agisoft wavefront object
-Wavefront objects (.obj) is perhaps the most common 3D mesh format. While Obj files contain only geometry,
-they can be accompanied by a material (.mtl) file and texture images such as Jpg and Png to save materials and textures.
-When exporting UAS files to wavefront, Agisoft creates Obj and material files so that they can be conveniently used in 3D modeling software.
-The only drawback of Obj files is loss of georeferencing, meaning that when imported in other software they will be located in an arbitrary location in the 3D space.  
+Wavefront object (.obj) is perhaps the most common 3D mesh format.
+When exporting UAS files to wavefront, structure from motion analysis software (e.g., Agisoft) saves the mesh geometry in the .Obj file, the texture information in an image file (e.g., Jpeg, PNG), and the
+the material information in a (.mtl) file so that they can be universally imported and rendered. The only drawback of Obj files is loss of georeferencing, meaning that when imported in other software they will be located in an arbitrary or software selected origin.
+In this step, we will import the mesh file.  
 
 * Go to File > Import > Wavefront objects (.obj) and browse to the sample_data folder
-* Select the centennial_uav.obj
+* Select the *centennial_uav.obj*
 * In the import options (bottom left side of the import):
-  * Change the direction to Z up and X forward (see figure import_obj_option.PNG). These parameters are adjusted to the axis direction of the 3D space.
+  * Change the direction to Z up and X forward (see figure below). These parameters are adjusted to the axis direction of the 3D space.
   For example, Z up means that the height axes is defined as Z with positive up.   
+  * Make sure that the *Image search* option is activated so you import the mesh and the material.
   * Press enter to finalize the import.
+* Switch between Wire, Solid and Material shading modes to examine the surface quality.
+* Your imported object should look like the image below on the right.
+
+<p align="center"><br/>
+    <img src="images/UAS_modeling/import_obj_option.PNG" width = "33%">
+    <br>
+    Wavefront import panel
+</p><br/>
+
+|<img src=images/UAS_modeling/import_obj_option.PNG alt="Drawing" style="width: 100%"/>  Wavefront import panel|<img src=images/UAS_modeling/imported_obj.PNG alt="Drawing" width="60%"/> <br>imported object|
+|:---:|:---:|
 
 ## II. Decimating the objects
 
