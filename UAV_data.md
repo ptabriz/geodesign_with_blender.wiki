@@ -54,41 +54,37 @@ In this step, we will import the mesh file.
 |<img src=images/UAS_modeling/import_obj_option.PNG alt="Drawing" style="width: 100%"/>  Wavefront import panel|<img src=images/UAS_modeling/imported_obj.PNG alt="Drawing" width="90%"/> <br>imported object|
 |:---:|:---:|
 
+----------------------------
 ## II. Decimating the objects
-
-3D meshes exported from Agisoft or similar structure from motion (SFM)
-solutions are usually very dense and contain millions of faces that generate a huge file size and consume exorbitant memory for processing.
-In Blender's top header you can get live information about the total number of faces in the scene as well as their consumed memory (see figure below).
 
 <p align="center"><br/>
     <img src="images/UAS_modeling/memory_info.PNG" alt="my alt text">
 </p><br/>
 
+3D meshes exported from Agisoft or similar structure from motion (SFM)
+solutions are usually very dense and contain millions of faces that generate a huge file size and consume exorbitant memory for processing.
+In Blender's top header you can get live information about the total number of faces in the scene as well as their consumed memory (see figure above).
 
-It is possible to decimate them without loosing the surface details. In Blender, decimation is done using Decimate modifier.
+It is possible to decimate them without loosing the surface details. In IOn this step we will use ``Decimate modifier`` to decimate the imported mesh.
 
 * Select the imported object *(centennial_UAV)*.
 * Change the viewport shading mode to solid mode so you can better see the surface quality.
-* Go to ``Properties Editor`` > ``Modifiers`` tab > ``Add Modifier`` > from the dropdown select ``Decimate``. You will see the decimate panel show up in the properties editor. Notice that the current face count of the object is indicated as *1371299* (see figure below).
-* Click on the ``Ratio`` slider and type in *0.5*. Wait for the process to finish, it may take several seconds depending on your system's computation power.
-note: Do not drag the Ratio slider to avoid freezing and crashes. Use keyboard input instead.  
+* Go to ``Properties Editor`` > ``Modifiers`` tab > ``Add Modifier`` > from the dropdown select ``Decimate``(figure below, left). You will see the decimate panel show up in the properties editor. Notice that the current face count of the object is indicated as *1371299* (figure below, right).
+* Click on the ``Ratio`` slider and type in *0.5* (figure below, right). Wait for the process to finish, it may take several seconds depending on your system's computation power.
+<span style="color:red">``Note:``</span>  Do not drag the Ratio slider to avoid freezing and crashes. Use keyboard input instead.  
 * You will notice that the face count is reduced to half (685645) and the wireframe shows that the polygons are spaced out.
 * Switch the viewport shading to ``Material`` to examine the quality loss.
 * In Decimate modifier's panel click on ``Apply`` to finalize the modification. This process may also take several seconds.
 
-<p align="center"><br/>
-    <img src="images/UAS_modeling/decimate_modifier.PNG"  width = "60%">
-    <br> Decimate modifier accessed from the Properties Editor, Modifiers tab
-</p><br/>
 
-<p align="center"><br/>
-    <img src="images/UAS_modeling/decimate_modifier_panel.jpg"  width = "60%">
-    <br> Decimate modifier accessed from the Properties Editor, Modifiers tab
-</p><br/>
+|<img src=images/UAS_modeling/decimate_modifier.PNG alt="Drawing" style="width: 80%"/> <br>Decimate modifier accessed from the Properties Editor, Modifiers tab|<img src=images/UAS_modeling/decimate_modifier_panel.jpg alt="Drawing" width="100%"/> Decimate modifier panel|
+|:---:|:---:|
 
-## II. Global smoothing
 
-It is possible to use blender to smooth the entire mesh and enhance the mesh representation.
+----------------------------
+## III. Global smoothing
+
+It is possible to use blender to smooth the entire mesh to enhance the mesh representation.
 
 * Select the *centennial_UAV* object.
 * Change the viewport shading mode to *Solid*.
