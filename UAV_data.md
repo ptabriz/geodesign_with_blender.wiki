@@ -1,6 +1,6 @@
 
 <p align="center"><br/>
-    <img src="images/UAS_modeling/insolation_time.png" alt="my alt text">
+    <img src="images/UAS_modeling/hero_image.png" alt="my alt text">
 </p><br/>
 
 Contents:
@@ -19,16 +19,14 @@ Required software and materials
 * Download and install latest version of Blender from [here](https://www.blender.org/download/).
 * Download and unpack sample_data folder from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/shading/sample_data.zip)
 --------------------
-|![Blender Viewport](images/shading/texture_maps.jpg) NASA satellite imagery used in this tutorial: daytime imager (above left), elevation (above right), nightime imagery (bottom left), and cloud imagery (bottom right)|
-|:---:|
-
-## I. Introduction
-In the tutorial, we will get familiar with techniques for importing, processing and rendering UAS data. The sample data at hand consist of mesh, digital surface model (DSM) and series of analysis maps created from UAV nadir and NSWE oblique imagery (250ft). Mesh and Digital surface models has been generated with AGISoft and analysis has been performed in GRASS GIS. Get the full report of the flight survey [here](/images/UAS_modeling/report_UAV_survey.pdf).    
-
 ||||
 |:---:|:---:|:---:|
 |<img src=images/UAS_modeling/ortho_uas.png alt="Drawing" style="width: 100%"/> <br>orthophoto|<img src=images/UAS_modeling/relief.png alt="Drawing" style="width:100%"/> <br>relief|<img src=images/UAS_modeling/aspect.png alt="Drawing" style="width:100%"/> <br>aspect
 <img src=images/UAS_modeling/water_black.png alt="Drawing" style="width: 100%"/> <br> Waterflow|<img src=images/UAS_modeling/irradiance.png alt="Drawing" style="width: 100%"/> <br> Solar analysis (irradiance map)|<img src=images/UAS_modeling/insolation_time.png alt="Drawing" style="width: 100%"/> <br> Solar analysis (insolation time)
+
+## I. Introduction
+In the tutorial, we will get familiar with techniques for importing, processing and rendering UAS data. The sample data at hand consist of mesh, digital surface model (DSM) and series of analysis maps created from UAV nadir and NSWE oblique imagery (250ft). Mesh and Digital surface models has been generated with AGISoft and analysis has been performed in GRASS GIS. Get the full report of the flight survey [here](/images/UAS_modeling/report_UAV_survey.pdf).    
+
 
 
 ----------------------
@@ -55,17 +53,16 @@ In this step, we will import the mesh file.
 |:---:|:---:|
 
 ----------------------------
-## II. Decimating the objects
-
 <p align="center"><br/>
     <img src="images/UAS_modeling/memory_info.PNG" alt="my alt text">
 </p><br/>
 
+## II. Decimating the mesh
 3D meshes exported from Agisoft or similar structure from motion (SFM)
 solutions are usually very dense and contain millions of faces that generate a huge file size and consume exorbitant memory for processing.
 In Blender's top header you can get live information about the total number of faces in the scene as well as their consumed memory (see figure above).
 
-It is possible to decimate them without loosing the surface details. In IOn this step we will use ``Decimate modifier`` to decimate the imported mesh.
+It is possible to decimate them without loosing the surface details. In IOn this step we will use Decimate modifier to decimate the imported mesh.
 
 * Select the imported object *(centennial_UAV)*.
 * Change the viewport shading mode to solid mode so you can better see the surface quality.
