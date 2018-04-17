@@ -210,19 +210,6 @@ To better represent the waterflow we mix it with the orthophoto to show the cont
 |<img src=images/UAS_modeling/water_flow_ortho_render.PNG alt="Drawing" style="width: 100%"/> <br> Rendering of the water flow mixed with ortho image|<img src=images/UAS_modeling/water_flow_aspect_render.PNG  alt="Drawing" width="100%"/> <br> Rendering of the water flow mixed with aspect map|
 |:---:|:---:|
 
-### Waterflow
-To better represent the waterflow we mix it with the orthophoto to show the context or an aspect map to accentuate the surface roughness using a ``Mix shader`` node. The null areas in the waterflow map is black allowing us to make them transparent using a ``Transparent node``. When transparent node is linked to the mix shader's factor input, the black areas of the first node (waterflow) will be masked and replaced with the second node (aspect). The node structure is shown below. You can replace the ortho image with aspect.
-
-<p align="center"><br/>
-    <img src="images/UAS_modeling/water_node_2.PNG">
-    <br>
-    Node network of the waterflow material. Added nodes are highlighted in red
-</p><br/>
-
-
-|<img src=images/UAS_modeling/water_flow_ortho_render.PNG alt="Drawing" style="width: 100%"/> <br> Rendering of the water flow mixed with ortho image|<img src=images/UAS_modeling/water_flow_aspect_render.PNG  alt="Drawing" width="100%"/> <br> Rendering of the water flow mixed with aspect map|
-|:---:|:---:|
-
 
 ### Transitioning blended hologram
 
