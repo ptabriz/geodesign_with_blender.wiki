@@ -19,7 +19,7 @@ Required software and materials
 =================
 * Download and install latest version of Blender from [here](https://www.blender.org/download/).
 * Download and install Blender GIS addon from [here](https://github.com/domlysz/BlenderGIS). Installation guide available [here](https://github.com/domlysz/BlenderGIS/wiki/Install-and-usage).
-* Download and unpack sample_data folder from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/shading/sample_data.zip)
+* Download and unpack sample_data folder from [here](https://github.com/ptabriz/geodesign_with_blender/blob/master/UAV/sample_data.zip)
 --------------------
 ||||
 |:---:|:---:|:---:|
@@ -34,8 +34,8 @@ In the tutorial, we will get familiar with techniques for importing, processing 
 ----------------------
 ## I. Preparing the Blender scene
 
-* Run Blender and open the file "UAS.blend".
-* Set ``render engine`` to "Cycles". You can find it in the top header, the default is "Blender Render"
+* Run Blender and open the file *centennial_uav.blend*.
+* Make sure that ``render engine`` is set to "Cycles". You can find it in the top header.
 
 ----------------
 ## II. Importing Agisoft wavefront object
