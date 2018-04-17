@@ -121,17 +121,17 @@ Blender comes with comprehensive sculpting tools that can be used to make local 
 <p align="center"><br/>
     <img src="images/UAS_modeling/sculpt_mode_panel.jpg">
     <br>
-    Sculpting brushes
+    Sculpt mode selected from bottom header and Sculpting tools appeared in the left toolbar
 </p><br/>
 
 <p align="center"><br/>
     <img src="images/UAS_modeling/sculpting_brushes.png" width = "100%">
     <br>
-    Sculpt mode selected from bottom header and Sculpting tools appeared in the left toolbar
+    Sculpting brushes
 </p><br/>
 
 
-|<img src=images/UAS_modeling/before_sculpting.PNG alt="Drawing" style="width: 100%"/> <br> Before decimation|<img src=images/UAS_modeling/before_sculpting.PNG alt="Drawing" width="100%"/> <br> After sculpting to 0.5 face count|
+|<img src=images/UAS_modeling/before_sculpting.PNG alt="Drawing" style="width: 100%"/> <br> Mesh surface before sculpting|<img src=images/UAS_modeling/after_sculpting.PNG alt="Drawing" width="100%"/> <br> Mesh surface after sculpting|
 |:---:|:---:|
 
 ## V. Refining the texture
