@@ -27,7 +27,7 @@ Required software and materials
 <img src=images/UAS_modeling/water_black.png alt="Drawing" style="width: 100%"/> <br> Waterflow|<img src=images/UAS_modeling/irradiance.png alt="Drawing" style="width: 100%"/> <br> Solar analysis (irradiance map)|<img src=images/UAS_modeling/insolation_time.png alt="Drawing" style="width: 100%"/> <br> Solar analysis (insolation time)
 
 ## I. Introduction
-In the tutorial, we will get familiar with techniques for importing, processing and rendering UAS data. The sample data at hand consist of mesh, digital surface model (DSM) and series of analysis maps created from UAV nadir and NSWE oblique imagery (250ft). Mesh and Digital surface models has been generated with AGISoft and analysis has been performed in GRASS GIS. Get the full report of the flight survey [here](/images/UAS_modeling/report_UAV_survey.pdf).    
+In the tutorial, we will get familiar with techniques for importing, processing and rendering UAS data. The sample data at hand consist of mesh, digital surface model (DSM) and series of analysis maps created from UAV nadir and NSWE oblique imagery (250ft). Mesh and Digital surface models has been generated with AGISoft and analysis has been performed in GRASS GIS. Get the full report of the flight survey [here](https://sites.google.com/ncsu.edu/usignite3dgis/results?authuser=1).    
 
 
 
