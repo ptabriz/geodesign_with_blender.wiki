@@ -229,13 +229,13 @@ To better represent the waterflow we mix it with the orthophoto to show the cont
 A holographic rendering is an engaging technique for representing mesh structure. Because holograms are essentially photographic recording of a light field, they can be mimicked through glowing and faded wireframe type renderings. Here, we represent these effects through a combination of ``emission``, ``Transparent`` and ``Wireframe`` Nodes. Additionally, we blend it with an orthophoto and connect the transition line to the camera, so that we continuously interface between the skinned and naked mesh representation as we orbit around the mesh in the 3D viewport. Once you reconstructed the node, you play with the highlighted parameters to explore how they influence the representation.  
 
 <p align="center"><br/>
-    <img src="images/UAS_modeling/node_camera.PNG">
+    <img src="images/UAS_modeling/Node_camera.PNG">
     <br>
     Node network of the transitioning hologram material. The background frames are only for clarity purposes and don't have any effect on the object material.
     <br>
 
 <p align="center"><br/>
-    <img src="images/UAS_modeling/hero_image.PNG">
+    <img src="images/UAS_modeling/hero_image.png">
     <br>
     Rendering of the blended hologram material
 </p><br/>
