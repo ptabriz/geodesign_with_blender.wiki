@@ -27,15 +27,14 @@ Required software and materials
 <img src=images/UAS_modeling/water_black.png alt="Drawing" style="width: 100%"/> <br> Waterflow|<img src=images/UAS_modeling/irradiance.png alt="Drawing" style="width: 100%"/> <br> Solar analysis (irradiance map)|<img src=images/UAS_modeling/insolation_time.png alt="Drawing" style="width: 100%"/> <br> Solar analysis (insolation time)
 
 ## I. Introduction
-In the tutorial, we will get familiar with techniques for importing, processing and rendering UAS data. The sample data at hand consist of mesh, digital surface model (DSM) and series of analysis maps created from UAV nadir and NSWE oblique imagery (250ft). Mesh and Digital surface models has been generated with AGISoft and analysis has been performed in GRASS GIS. Get the full report of the flight survey [here](https://sites.google.com/ncsu.edu/usignite3dgis/results?authuser=1).    
-
+In this tutorial, we will get familiar with techniques for importing, processing and rendering UAS data. The sample data at hand consists of a 3D mesh, a digital surface model (DSM) and series of analysis maps. Mesh and Digital surface models has been generated in AGISoft from UAV nadir and NSWE oblique imagery (250ft) and analysis has been performed in GRASS GIS. Get the full report of the flight survey [here](https://sites.google.com/ncsu.edu/usignite3dgis/results?authuser=1).    
 
 
 ----------------------
 ## I. Preparing the Blender scene
 
 * Run Blender and open the file *centennial_uav.blend*.
-* Make sure that ``render engine`` is set to "Cycles". You can find it in the top header.
+* Make sure that ``Render engine`` is set to *Cycles Render*. You can find the option in the viewport's top header.
 
 ----------------
 ## II. Importing Agisoft wavefront object
@@ -45,27 +44,29 @@ In this step, we will import the mesh file.
 * Go to File > Import > Wavefront objects (.obj) and browse to the sample_data folder
 * Select the *centennial_OBJ.obj*
 * In the import options (bottom left side of the import):
-  * Change the direction to Z up and Y forward (see figure below, left). These parameters are adjusted to the axis direction of the 3D space.
+  * Change the direction to *Z up* and *Y forward* (see figure below, left). These parameters are adjusted to the axis direction of the 3D space.
   For example, Z up means that the height axes is defined as Z with positive up.   
   * Make sure that the *Image search* option is activated so you import the mesh and the material.
   * Press enter to finalize the import. Your imported object should look like the image below on the right.
 * Switch between Wire, Solid and Material shading modes to examine the surface quality.
 
-|<img src=images/UAS_modeling/import_obj_option.PNG alt="Drawing" style="width: 100%"/>  Wavefront import panel|<img src=images/UAS_modeling/imported_obj.PNG alt="Drawing" width="90%"/> <br>imported object|
+|<img src=images/UAS_modeling/import_obj_option.PNG alt="Drawing" style="width: 100%"/>  Wavefront Imported mesh object|<img src=images/UAS_modeling/imported_obj.PNG alt="Drawing" width="90%"/> <br>imported object|
 |:---:|:---:|
 
 ----------------------------
 <p align="center"><br/>
     <img src="images/UAS_modeling/memory_info.PNG" alt="my alt text">
+    Viewport top header showing the scene complexity and memory consumption information
 </p><br/>
 
 ## III. Decimating the mesh
-3D meshes exported from Agisoft or similar structure from motion (SFM)
-solutions are usually very dense and contain millions of faces that generate a huge file size and consume exorbitant memory for processing.
-In Blender's top header you can get live information about the total number of faces in the scene as well as their consumed memory (see figure above). It is possible to decimate them without loosing the surface details. In this step we will use Decimate modifier to decimate the imported mesh.
+3D meshes exported from Agisoft or similar photogrammetry software
+are usually very dense and contain millions of faces draining exorbitant amount of memory, storage and processing resources. It is possible to decimate them without loosing the surface details. In this step we will use Decimate modifier to decimate the imported mesh.
+
+In Blender, you can track real-time information about the total number of faces in the scene as well as their consumed memory from 3D viewport's top header (see figure above).
 
 * Select the imported object *(centennial_OBJ)*.
-* Change the viewport shading mode to *Wire* so you can better see the surface quality.
+* Change the viewport shading mode to *Wire* so you have a better view of the mesh structure.
 * Go to ``Properties Editor`` > ``Modifiers`` tab > ``Add Modifier`` > from the dropdown select ``Decimate``(figure below, left). You will see the decimate panel show up in the properties editor. Notice that the current face count of the object is indicated as *1371299* (figure below, right).
 * Click on the ``Ratio`` slider and type in *0.5* (figure below, right). Wait for the process to finish, it may take several seconds depending on your system's computation power.
 <br><span style="color:red">``Note:``</span> Do not drag the Ratio slider to avoid freezing and crashes. Use keyboard input instead.  
@@ -97,7 +98,7 @@ In this step we use ``Smooth`` modifier to smooth the entire mesh and enhance th
 -->
 
 ## IV. Sculpting the mesh
-Blender comes with comprehensive sculpting tools that can be used to make local mesh refinements such as flattening a surface, filling a whole, removing the dents, etc.
+Blender comes with comprehensive sculpting tools that can be used to make local mesh refinements such as leveling a surface, filling a whole, removing the dents, etc.
 <br><span style="color:red">``Note:``</span> Sculpting tools are useful for treating existing faces, thus they cannot be used to fill large wholes or reconstruct big chunks of missing data.
 
 * Select the *centennial_OBJ* object.
@@ -105,8 +106,8 @@ Blender comes with comprehensive sculpting tools that can be used to make local 
 * From the viewport's bottom header > switch from ``Object Mode`` to `` Sculpt Mode``. The sculpting panel will show up in viewport's left toolbar in the ``Tools`` tab (figure below).
 * Pick an area of your choosing that needs treatment to start experimenting with different brushes.
 * General procedure for using sculpting brushes is as following:
-  * In the scultping toolbar, click on the Brush thumbnail to see the list of Brushes > select a brush.
-  * Each brush has a different functionality.
+  * In the sculpting toolbar, click on the Brush thumbnail to see the list of Brushes > select a brush.
+  * Each brush has a different functionality some examples follow:
     * ``Inflate/Deflate`` can be used for extruding depressions or decompressing bumps. You can switch between Inflate and Deflate in the toolbox.
     * ``Smooth`` can be used for leveling and smoothing surfaces.
     * ``Snake Hook`` can be used for dragging the vertices to and close the gaps.
@@ -140,10 +141,10 @@ The UAV derived textures often include small imperfections such as black voids. 
 * Select the *centennial_OBJ* object.
  viewport's left toolbar in the ``Tools`` tab (figure below).
 * Zoom-in on an area of your choosing that needs treatment.
-* From the viewport's bottom header > switch from ``Object Mode`` to ``Texture Paint``. The texture paint panel will show up in
+* From the viewport's bottom header > switch from ``Object Mode`` to ``Texture Paint``. The texture paint panel will show up in up in viewport's left toolbar in the ``Tools`` tab.
 * In the texture paint toolbar, click on the Brush thumbnail to see the list of Brushes > select *Clone*.
 * Increase/decrease the size of the Brush using the *Radius* parameter (keyboard shortcut ``[`` and ``]``)
-* To apply the clone brush
+* To apply the clone brush:
   * Hold ``Ctrl`` key and click on the area that the reference color needs to be picked.
   * Hover the mouse to the area that needs treatment and left-click to paint.
 
@@ -159,7 +160,7 @@ The UAV derived textures often include small imperfections such as black voids. 
 |:---:|:---:|
 
 ## VI. Draping GIS analysis maps
-In this step, we drape various analysis maps including Solar analysis, Water flow simulation, aspect and relief on the mesh surface using Node editor. The workflow for creating each material includes removing the existing material, creating a new one and setting up the node network, as discussed in the [advanced shading topic](https://github.com/ptabriz/geodesign_with_blender/blob/master/img/hero_shading.jpg). Below we exemplify the step-by-step procedure for draping one of the textures (Solar analysis) and for the rest we provide the Node network so that you can reconstruct them yourself.
+In this step, we drape various analysis maps including Solar analysis, Water flow simulation, aspect and relief on the mesh surface using Node editor. The workflow for creating each material includes removing the existing material, creating a new one and setting up the node network, as discussed in the [advanced shading topic](https://github.com/ptabriz/geodesign_with_blender/blob/master/img/hero_shading.jpg). Below we exemplify the step-by-step procedure for draping one of the textures (Solar analysis) and for the rest we provide the Node network so you can reconstruct them yourself.
 
 * Some general tips before starting:
   * Make sure that your render engine is set to ``Cycles`` render.
@@ -198,7 +199,7 @@ For draping the solar analysis we simply create an ``Image Texture`` node assign
     </p><br/>
 
 ### Waterflow
-To better represent the waterflow we mix it with the orthophoto to show the context or an aspect map to accentuate the surface roughness using a ``Mix shader`` node. The null areas in the waterflow map is black allowing us to make them transparent using a ``Transparent node``. When transparent node is linked to the mix shader's factor input, the black areas of the first node (waterflow) will be masked and replaced with the second node (aspect). The node structure is shown below. You can replace the ortho image with aspect.
+We can overlay Waterflow map one the orthophoto to show the context or on an aspect map to accentuate the surface roughness using a ``Mix shader`` node. The null areas in the waterflow map is black allowing us to make them transparent using a ``Transparent node``. When transparent node is linked to the mix shader's factor input, the black areas of the first node (waterflow) will be masked and replaced with the second node (aspect). The node structure is shown below. You can replace the ortho image with aspect.
 
 <p align="center"><br/>
     <img src="images/UAS_modeling/water_node_2.PNG">
@@ -213,7 +214,7 @@ To better represent the waterflow we mix it with the orthophoto to show the cont
 
 ### Transitioning blended hologram
 
-A holographic rendering is an engaging technique for representing mesh structure. Because holograms are essentially photographic recording of a light field, they can be mimicked through glowing and faded wireframe type renderings. Here, we represent these effects through a combination of ``emission``, ``Transparent`` and ``Wireframe`` Nodes. Additionally, we blend it with an orthophoto and connect the transition line to the camera, so that we continuously interface between the skinned and naked mesh representation as we orbit around the mesh in the 3D viewport. Once you reconstructed the node, you play with the highlighted parameters to explore how they influence the representation.  
+A holographic rendering is an engaging technique for representing mesh structure. Because holograms are essentially photographic recording of a light field, they can be mimicked through glowing and faded wireframe type renderings. Here, we represent these effects through a combination of ``emission``, ``Transparent`` and ``Wireframe`` Nodes. Additionally, we blend it with an orthophoto and connect the transition line to the camera, so that we continuously interface between the skinned and naked mesh representation as we orbit around the mesh in the 3D viewport. Once you reconstructed the node network, play with the highlighted parameters to explore how they influence the representation.  
 
 <p align="center"><br/>
     <img src="images/UAS_modeling/Node_camera.PNG">
@@ -230,14 +231,14 @@ A holographic rendering is an engaging technique for representing mesh structure
 
 ## VII. Importing Digital surface model (DSM)
 
-In this step we will learn how to setup blender GIS addon and georeference the scene. Then we will go over the workflow for importing and processing DSMs. Finally, we will juxtapose the DSM and wavefront meshes to compare their surface representation quality.
+In this step, we will learn how to setup blender GIS addon and georeference the scene. Then, we will go over the workflow for importing and processing DSMs. Finally, we will juxtapose the DSM and wavefront meshes to compare their surface representation quality.
 
 ### Setting up Blender GIS addon
 * [Download](https://github.com/ptabriz/BlenderGIS) the BlenderGIS addon
 * Go to ``file`` ‣   ``user preferences`` ( `Alt + Ctrl + U` ) ‣  ``Add-ons`` ‣  ``Install from File`` (bottom of the window)
 * Browse and select "BlenderGIS-master.zip" file
 * You should be able to see the addon ``3Dview: BlenderGIS`` added to the list. If not, type "gis" in the search bar while making sure that in the ``Categories`` panel ``All`` is selected. In the search results you should be able to see ``3Dview: BlenderGIS``. Select to load the addon.
-* From the bottom of the preferences window click ``Save User Settings`` so the addon is saved and autmatically loaded each time you open blender
+* From the bottom of the preferences window click ``Save User Settings`` so the addon is saved and automatically loaded each time you open blender
 
 ### Adding a new predefined coordinate reference system (CRS)
 Before setting up the coordinate reference system of the Blender scene and configuring the scene projection, you should know the Coordinate Reference System (CRS) and the Spatial Reference Identifier (SRID) of your project. You can get the SRID from [http://epsg.io/](http://epsg.io/) or [spatial reference website ](http://spatialreference.org/) using your CRS. The example datasets in this exercise uses a NAD83(HARN)/North Carolina CRS (SSRID EPSG: 3358). Learn more about Georeferencing management in Blender [Here ](https://github.com/domlysz/BlenderGIS/wiki/Gereferencing-management).  
@@ -253,12 +254,10 @@ Before setting up the coordinate reference system of the Blender scene and confi
 |![Blender Viewport](images/example_viewshed/install_addon.gif) Installing addon and setting up Coordinate System|
 |:---:|
 
-
-
 ### Importing digital surface model
 
-Rasters can be imported and used in different ways. You can import them _As DEM_ to use it as a 3D surface or as_Raw DEM_  to be triangulated or skinned inside Blender. You can select _On Mesh_ to drape them as a texture on your 3D meshes. In this example, we import a digital surface model (DSM) derived from Lidar data points dataset as a 3D mesh using _As DEM_ method.
-Note: Blender GIS imports both Digital Elevation Model (DEM) and Digital Surface Model (DSM) through _As DEM_ method.
+Rasters can be imported and used in different ways. You can import them *As DEM* to use it as a 3D surface or as *Raw DEM* to be triangulated or skinned inside Blender. You can select *On Mesh* to drape them as a texture on your 3D meshes. In this example, we import a digital surface model (DSM) derived from Lidar data points dataset as a 3D mesh using *As DEM* method.
+Note: Blender GIS imports both Digital Elevation Model (DEM) and Digital Surface Model (DSM) through *As DEM* method.
 
 * Hide the existing *(centennial_OBJ)* object in the outliner (click on the eye and camera icons).  
 * Go to ``file`` ‣  ``import`` ‣  ``Georeferenced Raster``
@@ -269,8 +268,7 @@ Note: Blender GIS imports both Digital Elevation Model (DEM) and Digital Surface
 * If all the steps are followed correctly, you should be able to see the terrain in 3D view window
 
 ### Surface subdivision and refinement
-Usually when surface or elevation models are imported in Blender they are downsampled to a defaults subdivision resulting in smoothing out the surface details. The following procedure subdivides the imported mesh into smaller faces to enhance the surface representation.
-In this step we increase the subdivision units to acquire a more detailed surface.
+Usually when surface or elevation models are imported in Blender they are downsampled to a default subdivision resulting in a smoothed generalized surface. The following procedure subdivides the polygons of the imported surface to acquire a more detailed mesh.
 
 * Select the *centennial_dsm* object
 * Go to ``3D view`` editor's bottom toolbar ‣  ``Object interaction mode`` ‣   ``Edit Mode``
