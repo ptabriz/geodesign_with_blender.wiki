@@ -131,7 +131,6 @@ Blender comes with comprehensive sculpting tools that can be used to make local 
     Sculpting brushes
 </p><br/>
 
-
 |<img src=images/UAS_modeling/before_sculpting.PNG alt="Drawing" style="width: 100%"/> <br> Mesh surface before sculpting|<img src=images/UAS_modeling/after_sculpting.PNG alt="Drawing" width="100%"/> <br> Mesh surface after sculpting|
 |:---:|:---:|
 
@@ -285,7 +284,7 @@ In this step, we juxtapose the DSM and wavefront meshes to compare them.
 
 * Unhide the *centennial_OBJ* object in the outliner (click on the eye and camera icons).
 * Select the *centennial_dsm* object and press ``G`` to grab and move it. You can constrain the movement to each axis by pressing ``X``, ``Y``, ``Z``. Move the object until it is horizontally juxtaposed and vertically aligned with *centennial_OBJ* object (see figure below).  
-
+* Save and close the blender file.
 
 <p align="center"><br/>
     <img src="images/UAS_modeling/comparison_dsm_obj.PNG">
@@ -293,20 +292,86 @@ In this step, we juxtapose the DSM and wavefront meshes to compare them.
     Comparison of wavefront mesh (left) and DSM (right)
 </p><br/>
 
-<!--1. What are the benefits and drawbacks of using DSM vs. Obj ?
-
-
-
-Add water flow
-Add hillshade
-Add solar analysis (day 100)
-Animation
-
-
+-----------------------
 ## VI. Animation
 
+In the last step, we animate the UAV flight route. First, we lock the *Camera* object's direction to the center of the UAV model using and "Empty" object and then, we make the camera follow a curve object that represents the flight line.
 
-1. What are the benefits and drawbacks of using DSM vs. Obj ?
-2. How do you think 3D modeling, rendering, animation and Web3D can help your work ?
-3. What additional types of textures, animations, GIS data, or interactions you can think of ?
-4. Whether and how you would use blender in your project if you knew about it earlier in the semester (maybe we can help you)? -->
+* [Download](https://github.com/ptabriz/geodesign_with_blender/blob/master/UAV/centennial_animation.zip) and unpack the *centennial_animation.zip* file.
+* Open the *centennial_animation.blend* file.
+* To familiarize yourself with ``Camera`` :
+  * From the outliner select the *Camera* object. You should be able to see the camera object highlighted in orange (figure).
+  * In the viewport bottom headers menu select ``View`` > ``Camera`` (alternatively you can press numpad 0 to go to camera mode). you should your viewport will change to camera view (see figure).   
+  * Go to ``Properties Editor`` > ``Camera`` tab (with the camera icon) to see the camera options.
+  * Change with the  ``Focal length `` to set the field of view.
+
+  <p align="center"><br/>
+      <img src="images/UAS_modeling/camera_screen_shot.PNG" width="90%">
+      <br>
+      Camera object, flight route object and UAV mesh shown in viewport wireframe mode.
+  </p><br/>
+
+
+Since we don't have information about the rotation and tilt of the UAS camera at hand, we assume that it was targeted towards the center of the survey area throughout the flight. This can be done by locking the camera to an "empty" object -- a single coordinate point with no additional geometry -- located at the center of the UAV mesh.
+
+* To create the empty axis:
+ * In the viewport bottom header menu select ``Add`` > ``Empty`` > ``Empty Axis``.
+ * Select the recently added object from outliner.
+ * Go to ``Properties Editor`` > ``Object `` (the cube icon) > in the ``Transform`` section > change ``X``, ``Y`` and ``Z`` parameters to 0. This will move the empty axis to the center of the grid.
+
+ <p align="center"><br/>
+     <img src="images/UAS_modeling/add_empty.PNG" width="35%">
+     <img src="images/UAS_modeling/move_empty.PNG"  width="60%">
+     <br>
+     Adding the Empty object to the scene (left) and moving the empty to 0,0,0 coordinates
+ </p><br/>
+
+ * To lock the Camera object to the empty:
+   * Select the *Camera* object in outliner.
+   * Go to ``Properties Editor`` > ``Constraints`` (the chain link icon) > ``Track to``.
+   * In the ``Track to`` panel set the following parameters (figure):
+     * In the *Target* field select *Empty*.
+     * *To* parameter to *-Z*.
+     * *Up* parameter to *Y*.
+  * You should be able to see the camera looking towards the empty object.
+
+  <p align="center"><br/>
+      <img src="images/UAS_modeling/track_to_panel.jpg"  width="45%">
+      <br>
+      Track to constraint used to lock the camera to the empty object
+  </p><br/>
+
+
+* To make the Camera follow the *flight_route* object:
+  * Move camera to the beginning of the flight route line:
+    * Select the *Camera* object and change its  X, Y, Z location to *65*, *-97*, *88* (using properties editor's object tab). Alternatively you use *G* shortcut to freehand move the camera to the tip of the line.
+  * Make sure the camera is still selected > Press and hold ``Shift`` key and select the *flight route* object (right-click in the viewport or left-click in the outliner) so that both objects are selected.
+  * Press ``Ctrl + P`` and select *Follow Path*.
+  * Now the camera follows the path.
+
+  <p align="center"><br/>
+      <img src="images/UAS_modeling/follow_path.PNG"  width="60%">
+      <br>
+      Set Parent To panel appearing after pressing Ctrl + P while Camera and line object are selected
+  </p><br/>
+
+* To see the camera following the line:
+  * Slide the green line in ``Time Line`` editor (the editor below the viewport)to advance the frames (figure below).
+
+  <p align="center"><br/>
+      <img src="images/UAS_modeling/anim_video.gif"  width="60%">
+      <br>
+      Rendering panel
+  </p><br/>
+
+You can render the animation as a video file using the ``Render`` tab of the ``Properties editor`` (see figure).
+To render the animation:
+  * In the *Output* section define the video output path (e.g., D:/render.avi)
+  * Press *Animation* button of the ``Render`` section.
+  * Rendering the animation may take hours to complete as it requires rendering 250 individual frames to create the animation.   
+
+  <p align="center"><br/>
+      <img src="images/UAS_modeling/rendering_panel_2.jpg"  width="60%">
+      <br>
+      Rendering panel
+  </p><br/>
