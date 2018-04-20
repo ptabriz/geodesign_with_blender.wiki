@@ -361,7 +361,7 @@ Since we don't have information about the rotation and tilt of the UAS camera at
   <p align="center"><br/>
       <img src="images/UAS_modeling/anim_video.gif"  width="60%">
       <br>
-      Rendering panel
+     Camera object follows the flight route curve as timeline slider is moved 
   </p><br/>
 
 You can render the animation as a video file using the ``Render`` tab of the ``Properties editor`` (see figure).
